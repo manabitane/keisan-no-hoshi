@@ -1,3 +1,4 @@
+import { MaterialShareButton } from '../../components/common/MaterialShareButton'
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
@@ -110,6 +111,7 @@ export function OnboardingPage() {
             はじめる
           </button>
         </form>
+        <MaterialShareButton />
       </section>
     </main>
   )
