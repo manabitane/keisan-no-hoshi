@@ -1,3 +1,4 @@
+import { MaterialShareButton } from '../../components/common/MaterialShareButton'
 import type { CSSProperties } from 'react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
@@ -121,6 +122,7 @@ export function HomePage() {
 
       <PwaHomePanel safe={!tutorialOpen} />
       {tutorialOpen ? <TutorialModal onClose={closeTutorial} /> : null}
+      <MaterialShareButton />
     </AppShell>
   )
 }
