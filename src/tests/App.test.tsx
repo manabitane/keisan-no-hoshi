@@ -10,8 +10,9 @@ async function completeOnboarding() {
   expect(screen.getByRole('heading', { name: 'けいさんのほし' })).toBeInTheDocument()
   await user.type(screen.getByLabelText('よびな'), 'みらい')
   await user.click(screen.getByRole('button', { name: 'はじめる' }))
+  const tutorial = await screen.findByRole('dialog', { name: 'どの ほしに いく？' })
+  await user.click(within(tutorial).getByRole('button', { name: 'スキップ' }))
   expect(await screen.findByRole('heading', { name: 'ホーム' })).toBeInTheDocument()
-  await user.click(screen.getByRole('button', { name: 'スキップ' }))
   return user
 }
 
@@ -288,7 +289,7 @@ describe('app flow', () => {
     expect(await screen.findByRole('heading', { name: 'けっか' })).toBeInTheDocument()
     expect(screen.getByText('正答率')).toBeInTheDocument()
     expect(screen.getByText(/つぎのレベルまで/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'あそぶへ' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'かけ算の メニューへ' })).toHaveAttribute('href', '#/planet/multiply')
     await user.click(screen.getByRole('link', { name: 'ホームへ' }))
     expect(await screen.findByText('みらい')).toBeInTheDocument()
 

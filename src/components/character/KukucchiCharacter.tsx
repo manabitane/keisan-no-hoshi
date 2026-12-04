@@ -19,19 +19,21 @@ export function KukucchiCharacter({
   level = 1,
   visual,
   buddyContent,
+  reduceMotion = false,
   label = 'くくっち',
 }: {
   mood?: 'happy' | 'thinking' | 'cheer'
   level?: number
   visual?: KukucchiShipVisuals
   buddyContent?: ReactNode
+  reduceMotion?: boolean
   label?: string
 }) {
   const [effectPerformanceMode, setEffectPerformanceMode] =
     useState<EffectPerformanceMode>('rich')
 
   useEffect(() => {
-    if (!visual?.effect || typeof window === 'undefined') {
+    if (reduceMotion || !visual?.effect || typeof window === 'undefined') {
       return
     }
     const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false
@@ -68,12 +70,12 @@ export function KukucchiCharacter({
       cancelled = true
       window.cancelAnimationFrame?.(handle)
     }
-  }, [visual?.effect])
+  }, [visual?.effect, reduceMotion])
 
   const rootClassName = classNames(
     'kukucchi',
     `kukucchi-${mood}`,
-    `effect-${effectPerformanceMode}`,
+    `effect-${reduceMotion ? 'static' : effectPerformanceMode}`,
     visualClass('wear', visual?.wear),
     visualClass('hat', visual?.hat),
     visualClass('window', visual?.window),

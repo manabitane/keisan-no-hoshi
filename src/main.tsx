@@ -5,6 +5,7 @@ import './styles/global.css'
 import './styles/learning.css'
 import './styles/numeric.css'
 import './styles/pwa.css'
+import './styles/voyage.css'
 import { startPwa } from './pwa/client'
 
 createRoot(document.getElementById('root')!).render(

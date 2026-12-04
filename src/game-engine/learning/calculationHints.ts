@@ -95,10 +95,10 @@ export function calculationHint(question: Question): CalculationHint | null {
     return {
       title: 'おなじかずずつ わけよう',
       steps: [
-        `${left}こを ${right}つに わけると、ひとつに ${quotient}こ`,
-        `${right} × ${quotient}${remainder ? ` + ${remainder}` : ''} = ${left}`,
+        `${left}こを ${right}くみに おなじかずずつ くばると、1くみに ${quotient}こずつ。`,
+        `${quotient} × ${right}${remainder ? ` + ${remainder}` : ''} = ${left}`,
         remainder
-          ? `あまりは ${remainder}。わるかず ${right}より ちいさいね`
+          ? `のこりは ${remainder}こ。もう1こずつ くばるには ${right}こ いるから、あまりは ${remainder}こ。`
           : 'あまりは ありません',
       ],
       groups: [

@@ -33,9 +33,7 @@ export function AppShell({
             ←
           </Link>
         ) : (
-          <span className="brand-mark" aria-hidden="true">
-            く
-          </span>
+          <img className="voyage-brand-icon" src={`${import.meta.env.BASE_URL}icons/keisan-no-hoshi-v2.svg`} width="42" height="42" alt="" />
         )}
         <div className="top-bar-title">
           <h1>{title}</h1>

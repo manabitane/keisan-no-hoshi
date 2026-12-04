@@ -25,6 +25,7 @@ import { getPlanetLearningTarget } from '../../game-engine/learning/planetLearni
 import { isNumericPlanetId, numericAreasForPlanet } from '../../data/numericAreas'
 import { NumericBossSprite } from '../../components/collection/NumericMonsterSprite'
 import { planets } from '../../data/planets'
+import { planetSigns } from '../../data/planetSigns'
 
 type PlanetMode = {
   label: string
@@ -211,7 +212,7 @@ function modesForPlanet(planetId: PlanetId): PlanetMode[] {
         subtitle: `${numericAreasForPlanet(planetId).length}エリアを練習`,
         description:
           planetId === 'decimal'
-            ? '小数の位をたしかめながら、えらんだ計算をじっくりれんしゅう。'
+            ? '小数のたし算・ひき算、整数をかける・わる計算を練習しよう。'
             : '分母や分子をたしかめながら、分数のたし算・ひき算をれんしゅう。',
       },
       {
@@ -248,21 +249,6 @@ function modesForPlanet(planetId: PlanetId): PlanetMode[] {
 
 function isPlanetId(value: string | undefined): value is PlanetId {
   return planetIds.some((id) => id === value)
-}
-
-function planetSymbol(planetId: PlanetId) {
-  if (planetId === 'decimal') return '0.1'
-  if (planetId === 'fraction') return '1/2'
-  if (planetId === 'multiply') {
-    return '×'
-  }
-  if (planetId === 'add') {
-    return '+'
-  }
-  if (planetId === 'divide') {
-    return '÷'
-  }
-  return '-'
 }
 
 function modeCard(mode: PlanetMode): ReactNode {
@@ -324,7 +310,7 @@ export function PlanetMenuPage() {
     <AppShell title={planet.shortName} backTo="/home" className="planet-menu-shell">
       <section className="planet-menu-hero" style={style} aria-labelledby="planet-menu-title">
         <span className="planet-orb planet-menu-orb" aria-hidden="true">
-          {planetSymbol(planet.id)}
+          {planetSigns[planet.id].symbol}
         </span>
         <div className="planet-menu-copy">
           <p className="welcome">{lowGradePlanet ? 'ほしのめにゅー' : 'ほしのメニュー'}</p>
@@ -342,6 +328,10 @@ export function PlanetMenuPage() {
 
       {planet.status === 'live' ? (
         <>
+          <section className="mode-grid planet-mode-grid" aria-label={`${planet.name}のメニュー`}>
+            {modes.map(modeCard)}
+          </section>
+
           <PlayerCommandPanel className="planet-command-panel" planet={planet.id} />
 
           <section className="planet-expedition" style={style} aria-labelledby="expedition-title">
@@ -379,10 +369,6 @@ export function PlanetMenuPage() {
             </div>
           </section>
 
-          <section className="mode-grid planet-mode-grid" aria-label={`${planet.name}のメニュー`}>
-            {modes.map(modeCard)}
-          </section>
-
           {planet.id === 'add' ? (
             <>
               <section className="planet-area-list" aria-labelledby="addition-area-menu-title">
@@ -411,7 +397,6 @@ export function PlanetMenuPage() {
               >
                 <div className="section-heading-row">
                   <div>
-                    <p className="welcome">B2</p>
                     <h2 id="addition-boss-menu-title">たしざんぼす</h2>
                   </div>
                 </div>
@@ -476,7 +461,6 @@ export function PlanetMenuPage() {
               >
                 <div className="section-heading-row">
                   <div>
-                    <p className="welcome">B3</p>
                     <h2 id="subtraction-boss-menu-title">ひきざんぼす</h2>
                   </div>
                 </div>
@@ -541,7 +525,6 @@ export function PlanetMenuPage() {
               >
                 <div className="section-heading-row">
                   <div>
-                    <p className="welcome">B4</p>
                     <h2 id="division-boss-menu-title">わりざんボス</h2>
                   </div>
                 </div>
@@ -592,7 +575,7 @@ export function PlanetMenuPage() {
                   const unlocked = isBossUnlocked(boss, saveData)
                   return <Link className={`stage-chip addition-area-chip ${unlocked ? '' : 'locked'}`} key={boss.id} to={`/boss/${boss.id}`}>
                     <NumericBossSprite boss={boss} locked={!unlocked} compact className="planet-boss-chip-sprite"/>
-                    <strong>{unlocked ? boss.label : '？？？'}</strong><span>{'★'.repeat(getClearedStars(saveData, boss.id)) || `あと${remainingQuestionsToUnlockBoss(boss, saveData)}問`}</span>
+                    <strong>{unlocked ? boss.label : '？？？'}</strong><span>{'★'.repeat(getClearedStars(saveData, boss.id)) || (unlocked ? 'ちょうせんできる' : `あと${remainingQuestionsToUnlockBoss(boss, saveData)}問`)}</span>
                   </Link>
                 })}
               </div>
@@ -604,7 +587,7 @@ export function PlanetMenuPage() {
         <section className="mode-grid planet-mode-grid" aria-label={`${planet.name}のメニュー`}>
           <div className="mode-card planet-mode-card locked" aria-disabled="true">
             <span className="mode-icon" aria-hidden="true">
-              {planetSymbol(planet.id)}
+              {planetSigns[planet.id].symbol}
             </span>
             <span className="mode-badge" aria-hidden="true">
               00

@@ -177,6 +177,7 @@ export function PlayerCommandPanel({
 
       <aside className="character-window home-character-window" aria-label="くくっち">
         <KukucchiCharacter
+          reduceMotion={saveData.settings.reduceMotion}
           level={player?.level ?? 1}
           mood="happy"
           visual={characterVisuals}

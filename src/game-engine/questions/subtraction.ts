@@ -1,6 +1,7 @@
 import { getSubtractionAreaById, type SubtractionAreaId } from '../../data/planets'
 import type { Question } from '../../types/game'
 import { makeSubtractionFactId } from './factIds'
+import { smallChoices } from './smallChoices'
 
 export type RandomSource = () => number
 
@@ -57,7 +58,6 @@ export function hasCascadingBorrow(left: number, right: number): boolean {
     right >= 100 &&
     ones(left) < ones(right) &&
     tens(left) === 0 &&
-    tens(right) > 0 &&
     hundreds(left) > hundreds(right)
   )
 }
@@ -272,7 +272,9 @@ export function generateSubtractionFactQuestion(
     category: area.generator.category,
     prompt: `${left} - ${right}`,
     answer,
-    choices: generateSubtractionChoices(answer, left, right, rng),
+    choices: areaId === 'sub-within-9' || areaId === 'sub-within-10'
+      ? smallChoices(answer, areaId === 'sub-within-9' ? 9 : 10, rng)
+      : generateSubtractionChoices(answer, left, right, rng),
     explanation: `${left} - ${right} = ${answer}`,
     difficulty: difficultyForSubtraction(areaId, left, right),
     metadata: {

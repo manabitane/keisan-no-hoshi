@@ -1,6 +1,7 @@
 import { getAdditionAreaById, type AdditionAreaId } from '../../data/planets'
 import type { Question } from '../../types/game'
 import { makeAdditionFactId } from './factIds'
+import { smallChoices } from './smallChoices'
 
 export type RandomSource = () => number
 
@@ -203,7 +204,9 @@ export function generateAdditionFactQuestion(
     category: area.generator.category,
     prompt: `${left} + ${right}`,
     answer,
-    choices: generateAdditionChoices(answer, left, right, rng),
+    choices: areaId === 'add-within-9' || areaId === 'add-within-10'
+      ? smallChoices(answer, areaId === 'add-within-9' ? 9 : 10, rng)
+      : generateAdditionChoices(answer, left, right, rng),
     explanation: `${left} + ${right} = ${answer}`,
     difficulty: difficultyForAddition(areaId, left, right),
     metadata: {

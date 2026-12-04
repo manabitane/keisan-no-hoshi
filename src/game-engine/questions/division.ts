@@ -182,33 +182,19 @@ export function generateDivisionChoices(
     for (const value of numericCandidates) {
       addChoice(candidates, value, correct)
     }
-    while (candidates.size < 4) {
-      addChoice(candidates, Math.max(1, quotientValue + randomInt(-4, 4, rng)), correct)
+    for (let offset = 2; candidates.size < 4; offset += 1) {
+      addChoice(candidates, quotientValue + offset, correct)
     }
     return shuffle(Array.from(candidates.values()).slice(0, 4), rng)
   }
 
   const remainderCandidates = [
-    remainderAnswer(Math.max(1, quotientValue - 1), remainderValue + divisor),
+    remainderAnswer(quotientValue, remainderValue === divisor - 1 && remainderValue > 1 ? remainderValue - 1 : remainderValue + 1),
+    remainderAnswer(quotientValue - 1, remainderValue + divisor),
     remainderAnswer(quotientValue + 1, remainderValue),
-    remainderAnswer(quotientValue - 1, remainderValue),
-    remainderAnswer(quotientValue, remainderValue + 1),
-    remainderAnswer(quotientValue, Math.max(1, remainderValue - 1)),
-    remainderAnswer(remainderValue, quotientValue),
-    remainderAnswer(quotientValue + 1, Math.max(1, remainderValue - divisor)),
   ]
   for (const value of remainderCandidates) {
     addChoice(candidates, value, correct)
-  }
-  while (candidates.size < 4) {
-    addChoice(
-      candidates,
-      remainderAnswer(
-        Math.max(1, quotientValue + randomInt(-3, 3, rng)),
-        Math.max(1, remainderValue + randomInt(-3, divisor + 2, rng)),
-      ),
-      correct,
-    )
   }
   return shuffle(Array.from(candidates.values()).slice(0, 4), rng)
 }

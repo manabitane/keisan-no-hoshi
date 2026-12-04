@@ -530,11 +530,9 @@ try {
         ),
         `${planet} mode card text overflows its frame`,
       )
-      await cards
-        .first()
-        .screenshot({
-          path: join(output, `${viewport.width}-menu-${planet}-card.png`),
-        })
+      await cards.first().screenshot({
+        path: join(output, `${viewport.width}-menu-${planet}-card.png`),
+      })
       await geometry(p, `menu-${planet}`, viewport)
     }
     await p.goto(`${base}#/settings`)
@@ -566,6 +564,115 @@ try {
   }
   check(
     'six viewport layouts, all five learn tabs and setup frames, descriptions on six planet menus, choice hit tests, keypad, reduced viewport and rotation simulations',
+  )
+
+  for (const width of [360, 390, 430, 1366]) {
+    const c = await browser.newContext({
+      serviceWorkers: 'block',
+      viewport: { width, height: width === 1366 ? 768 : 844 },
+    })
+    const p = await c.newPage()
+    collectErrors(p)
+    let confirmations = 0
+    p.on('dialog', async (dialog) => {
+      confirmations++
+      await dialog.accept()
+    })
+    await p.goto(base)
+    await p
+      .getByRole('heading', { name: 'けいさんのほし', exact: true })
+      .waitFor()
+    await p.getByText('まえのきろくをひきつぐ', { exact: true }).click()
+    const panel = p.locator('.onboarding-recovery')
+    assert.equal(
+      await panel.getByLabel('貼り付け用セーブデータ').isVisible(),
+      true,
+    )
+    assert.equal(await panel.getByLabel('コピー用セーブデータ').count(), 0)
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem('kukucchi-save-v1')),
+      null,
+    )
+    await panel.getByLabel('貼り付け用セーブデータ').fill('not-json')
+    await panel
+      .getByRole('button', { name: 'データをひきつぐ', exact: true })
+      .click()
+    assert.equal(confirmations, 0)
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem('kukucchi-save-v1')),
+      null,
+    )
+    assert.equal(
+      await p.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth + 1,
+      ),
+      true,
+    )
+    await p.screenshot({
+      path: join(output, `recovery-${width}.png`),
+      fullPage: true,
+    })
+    await panel.locator('input[type="file"]').setInputFiles({
+      name: 'previous-record.json',
+      mimeType: 'application/json',
+      buffer: Buffer.from(JSON.stringify(completed)),
+    })
+    await p.getByRole('heading', { name: 'ホーム', exact: true }).waitFor()
+    assert.equal(confirmations, 1)
+    const restored = await p.evaluate(() =>
+      JSON.parse(localStorage.getItem('kukucchi-save-v1')),
+    )
+    assert.deepEqual(restored.player, completed.player)
+    assert.deepEqual(restored.progress.facts, completed.progress.facts)
+    assert.deepEqual(
+      restored.progress.ownedItems,
+      completed.progress.ownedItems,
+    )
+    if (width === 390) {
+      const oldRaw = await p.evaluate(() =>
+        localStorage.getItem('kukucchi-save-v1'),
+      )
+      const other = await c.newPage()
+      other.on('pageerror', (error) => unexpected.push(error.message))
+      await other.goto(base.replace('127.0.0.1', 'localhost'))
+      await other
+        .getByRole('heading', { name: 'けいさんのほし', exact: true })
+        .waitFor()
+      assert.equal(
+        await other.evaluate(() => localStorage.getItem('kukucchi-save-v1')),
+        null,
+      )
+      assert.equal(
+        await p.evaluate(() => localStorage.getItem('kukucchi-save-v1')),
+        oldRaw,
+      )
+      await other.getByText('まえのきろくをひきつぐ', { exact: true }).click()
+      other.once('dialog', (dialog) => dialog.accept())
+      await other
+        .locator('.onboarding-recovery input[type="file"]')
+        .setInputFiles({
+          name: 'old-origin.json',
+          mimeType: 'application/json',
+          buffer: Buffer.from(oldRaw),
+        })
+      await other
+        .getByRole('heading', { name: 'ホーム', exact: true })
+        .waitFor()
+      assert.deepEqual(
+        await other.evaluate(
+          () => JSON.parse(localStorage.getItem('kukucchi-save-v1')).player,
+        ),
+        completed.player,
+      )
+      assert.equal(
+        await p.evaluate(() => localStorage.getItem('kukucchi-save-v1')),
+        oldRaw,
+      )
+    }
+    await c.close()
+  }
+  check(
+    'onboarding recovery at four widths; invalid JSON leaves empty origin untouched; file import restores original profile/facts; separate hosts do not share or delete storage',
   )
 
   for (const scenario of ['get-denied', 'set-quota', 'corrupt', 'future']) {
@@ -623,11 +730,11 @@ try {
       await p.evaluate(() => window.__original),
     )
     if (scenario === 'corrupt' || scenario === 'future') {
-      await p
+      await recovery
         .getByText('よみこめなかった もとのきろく', { exact: true })
         .click()
       assert.equal(
-        await p.getByLabel('元のセーブデータ').inputValue(),
+        await recovery.getByLabel('元のセーブデータ').inputValue(),
         await p.evaluate(() => window.__original),
       )
     }

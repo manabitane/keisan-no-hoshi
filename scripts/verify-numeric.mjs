@@ -70,11 +70,13 @@ async function choices(page, viewport) {
 }
 async function correctLabel(page) {
   const heading = page.locator('.question-prompt')
-  const prompt = await heading.evaluate(
-    (element) =>
-      element.querySelector('.fraction-expression')?.getAttribute('aria-label') ??
-      element.textContent,
-  )
+  const prompt = await heading.evaluate((element) => {
+    const fraction = element.querySelector('.fraction-expression')
+    if (!fraction) return element.textContent
+    return [...fraction.children].map(part => part.classList.contains('fraction-value')
+      ? [...part.children].map(n => n.textContent).join('/')
+      : part.textContent).join(' ')
+  })
   const parts = prompt.trim().split(/\s+/)
   assert.equal(parts.length, 3, prompt)
   const left = new Fraction(parts[0]),
@@ -91,7 +93,13 @@ async function correctLabel(page) {
 }
 async function answer(page) {
   const label = await correctLabel(page)
-  await page.getByRole('button', { name: label, exact: true }).click()
+  const buttons = page.locator('.choice-grid button')
+  const labels = await buttons.evaluateAll(nodes => nodes.map(node => {
+    const fraction = node.querySelector('.fraction-value')
+    return fraction ? [...fraction.children].map(n => n.textContent).join('/') : node.textContent.trim()
+  }))
+  assert.ok(labels.includes(label), `Missing answer ${label}: ${labels}`)
+  await buttons.nth(labels.indexOf(label)).click()
   await page.locator('.feedback-correct').waitFor()
 }
 async function route(page, path) {
@@ -147,7 +155,7 @@ try {
       assert.ok(Object.keys(saved.progress.facts).some((id) => id.startsWith(`${planet}:`)))
       assert.ok(saved.player.coins > 0 && saved.player.exp > 0)
       await layout(page, `${planet}-result`, viewport)
-      await page.getByRole('link', { name: 'もう一回', exact: true }).click()
+      await page.getByRole('link', { name: /もう一回$/ }).click()
       assert.ok(page.url().includes(`planet=${planet}`))
       await route(page, `/review?planet=${planet}`)
       await page.getByRole('button', { name: 'ふくしゅうすたーと', exact: true }).click()

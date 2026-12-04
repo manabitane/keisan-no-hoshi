@@ -49,15 +49,12 @@ export function replayPath(mode: GameSessionSummary['mode']): string {
 
 function replayPathForSummary(summary: GameSessionSummary): string {
   const basePath = replayPath(summary.mode)
-  if (summary.details?.planet === 'decimal' || summary.details?.planet === 'fraction') return `${basePath}?planet=${summary.details.planet}${typeof summary.details.areaId === 'string' ? `&area=${summary.details.areaId}` : ''}`
-  if (summary.details?.planet === 'add') {
-    return `${basePath}?planet=add`
-  }
-  if (summary.details?.planet === 'subtract') {
-    return `${basePath}?planet=subtract`
-  }
-  if (summary.details?.planet === 'divide') {
-    return `${basePath}?planet=divide`
+  const planet = summary.details?.planet
+  if (planet === 'decimal' || planet === 'fraction' || planet === 'add' || planet === 'subtract' || planet === 'divide') {
+    const params = new URLSearchParams({ planet })
+    const area = summary.details?.areaId
+    if (typeof area === 'string' && (summary.mode === 'learn' || planet === 'decimal' || planet === 'fraction')) params.set('area', area)
+    return `${basePath}?${params}`
   }
   return basePath
 }
@@ -225,14 +222,9 @@ export function ResultPage() {
   const { saveData } = useSaveData()
   const { budgetMinutes, shouldShowNotice } = useDailyUsage()
   const summary = (location.state as { summary?: GameSessionSummary } | null)?.summary
-  const planetMenuPath =
-    summary?.details?.planet === 'decimal' || summary?.details?.planet === 'fraction' ? `/planet/${summary.details.planet}` : summary?.details?.planet === 'add'
-      ? '/planet/add'
-      : summary?.details?.planet === 'subtract'
-        ? '/planet/subtract'
-        : summary?.details?.planet === 'divide'
-          ? '/planet/divide'
-        : '/planet/multiply'
+  const planetNames = { decimal: '小数', fraction: '分数', add: 'たしざん', subtract: 'ひきざん', divide: 'わり算', multiply: 'かけ算' }
+  const planet = summary?.details?.planet
+  const menuPlanet = planet === 'decimal' || planet === 'fraction' || planet === 'add' || planet === 'subtract' || planet === 'divide' ? planet : 'multiply'
   const rewardBudgetPaused = summary?.details?.rewardBudgetPaused === true
   const schoolRewardScalePercent = summary ? detailNumber(summary, 'schoolRewardScalePercent') : null
   const [budgetNoticeDismissed, setBudgetNoticeDismissed] = useState(false)
@@ -319,7 +311,7 @@ export function ResultPage() {
   return (
     <AppShell title="けっか">
       <section className="result-hero">
-        <p className="welcome">よくできました</p>
+        <p className="welcome">{summary.totalQuestions ? 'よくできました' : 'まだ こたえていないよ'}</p>
         <h2>
           {summary.correctCount}/{summary.totalQuestions} もん
         </h2>
@@ -420,12 +412,13 @@ export function ResultPage() {
       ) : null}
 
       <section className="weak-section" aria-labelledby="result-weak">
-        <h2 id="result-weak">まちがえたもんすたー</h2>
+        <h2 id="result-weak">つぎに れんしゅうする しき</h2>
         {summary.weakFacts.length === 0 ? (
-          <p className="quiet-text">いまはありません</p>
+          <p className="quiet-text">いまは ありません。ほしに もどって、つぎの れんしゅうを えらぼう。</p>
         ) : (
           <div className="fact-list">
-            {summary.weakFacts.map((fact) => (
+            <p>まずは このしきから：{formatFactLabel(summary.weakFacts[0])}</p>
+            {summary.weakFacts.slice(1).map((fact) => (
               <span key={fact.id}>{formatFactLabel(fact)}</span>
             ))}
           </div>
@@ -447,10 +440,10 @@ export function ResultPage() {
 
       <section className="action-band">
         <Link className="primary-action" to={replayPathForSummary(summary)}>
-          もう一回
+          {summary.mode === 'learn' && detailString(summary, 'areaName') ? `${detailString(summary, 'areaName')}を もう一回` : 'もう一回'}
         </Link>
-        <Link className="secondary-action" to={planetMenuPath}>
-          あそぶへ
+        <Link className="secondary-action" to={`/planet/${menuPlanet}`}>
+          {planetNames[menuPlanet]}の メニューへ
         </Link>
         <Link className="secondary-action" to="/home">
           ホームへ

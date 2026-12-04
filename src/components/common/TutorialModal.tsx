@@ -1,15 +1,15 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 
 const tutorialPages = [
   {
     icon: '🌱',
-    title: 'くくっちをそだてよう',
-    body: 'せいかいすると EXP と コインがもらえるよ。',
+    title: 'どの ほしに いく？',
+    body: 'ほしの しきを みて、れんしゅうしたい けいさんを えらぼう。',
   },
   {
     icon: '🚀',
-    title: 'モードしょうかい',
-    body: 'まちがえた もんだいが モンスターに なるよ。ゲームやボスにもいけるよ。',
+    title: 'じっくり やってみよう',
+    body: '「おぼえる」では、ひんとを みながら れんしゅうできるよ。',
   },
   {
     icon: '🎁',
@@ -25,16 +25,26 @@ const tutorialPages = [
 
 export function TutorialModal({ onClose }: { onClose: () => void }) {
   const [pageIndex, setPageIndex] = useState(0)
+  const dialogRef = useRef<HTMLDialogElement>(null)
+  useLayoutEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+    if (dialog.showModal) dialog.showModal()
+    else dialog.setAttribute('open', '')
+    return () => {
+      if (dialog.close) dialog.close()
+      else dialog.removeAttribute('open')
+    }
+  }, [])
   const page = tutorialPages[pageIndex]
   const isLast = pageIndex === tutorialPages.length - 1
 
   return (
-    <div className="tutorial-backdrop" role="presentation">
-      <section
+      <dialog
+        ref={dialogRef}
         className="tutorial-modal"
         aria-labelledby="tutorial-title"
-        aria-modal="true"
-        role="dialog"
+        onCancel={(event) => { event.preventDefault(); onClose() }}
       >
         <span className="tutorial-icon" aria-hidden="true">
           {page.icon}
@@ -42,7 +52,7 @@ export function TutorialModal({ onClose }: { onClose: () => void }) {
         <p className="welcome">
           {pageIndex + 1}/{tutorialPages.length}
         </p>
-        <h2 id="tutorial-title">{page.title}</h2>
+        <h2 id="tutorial-title" aria-live="polite">{page.title}</h2>
         <p>{page.body}</p>
         <div className="tutorial-dots" aria-hidden="true">
           {tutorialPages.map((item, index) => (
@@ -67,7 +77,6 @@ export function TutorialModal({ onClose }: { onClose: () => void }) {
             {isLast ? 'はじめる' : 'つぎへ'}
           </button>
         </div>
-      </section>
-    </div>
+      </dialog>
   )
 }

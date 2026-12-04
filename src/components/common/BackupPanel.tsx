@@ -27,8 +27,10 @@ export function downloadBackup(text: string, suffix = ''): boolean {
 
 export function BackupPanel({
   onRestored,
+  showCurrentBackup = true,
 }: {
   onRestored?: (save: SaveData) => void
+  showCurrentBackup?: boolean
 }) {
   const { saveData, originalSave, restoreSaveData } = useSaveData()
   const [importText, setImportText] = useState('')
@@ -101,22 +103,26 @@ export function BackupPanel({
         保護者・先生向け:
         記録はこの端末・ブラウザに保存されます。別のブラウザやホーム画面のアプリへ自動では移りません。削除・機種変更の前にバックアップしてください。
       </p>
-      <button
-        className="secondary-action wide"
-        type="button"
-        onClick={() => exportFile()}
-      >
-        データをほぞんする
-      </button>
-      <button
-        className="secondary-action wide"
-        type="button"
-        onClick={() => {
-          void copy()
-        }}
-      >
-        データをコピーする
-      </button>
+      {showCurrentBackup ? (
+        <>
+          <button
+            className="secondary-action wide"
+            type="button"
+            onClick={() => exportFile()}
+          >
+            データをほぞんする
+          </button>
+          <button
+            className="secondary-action wide"
+            type="button"
+            onClick={() => {
+              void copy()
+            }}
+          >
+            データをコピーする
+          </button>
+        </>
+      ) : null}
       {migration ? (
         <button
           className="secondary-action wide"
@@ -153,13 +159,15 @@ export function BackupPanel({
           />
         </details>
       ) : null}
-      <textarea
-        ref={copyField}
-        value={text}
-        readOnly
-        aria-label="コピー用セーブデータ"
-        onFocus={(event) => event.currentTarget.select()}
-      />
+      {showCurrentBackup ? (
+        <textarea
+          ref={copyField}
+          value={text}
+          readOnly
+          aria-label="コピー用セーブデータ"
+          onFocus={(event) => event.currentTarget.select()}
+        />
+      ) : null}
       <label className="file-button">
         ファイルからひきつぐ
         <input

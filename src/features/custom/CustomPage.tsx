@@ -242,6 +242,7 @@ export function CustomPage() {
           </div>
           <aside className="character-window custom-character-window" aria-label="装備プレビュー">
             <KukucchiCharacter
+              reduceMotion={saveData.settings.reduceMotion}
               level={saveData.player?.level ?? 1}
               mood="happy"
               visual={visual}

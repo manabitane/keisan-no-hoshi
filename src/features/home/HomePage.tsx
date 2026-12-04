@@ -4,24 +4,10 @@ import { Link } from 'react-router-dom'
 import { AppShell } from '../../components/common/AppShell'
 import { TutorialModal } from '../../components/common/TutorialModal'
 import { planets } from '../../data/planets'
+import { planetSigns } from '../../data/planetSigns'
 import { useSaveData } from '../../hooks/useSaveData'
 import { HomePlayerStrip } from './HomePanels'
 import { PwaHomePanel } from '../../pwa/PwaPanel'
-
-function planetSymbol(planetId: string) {
-  if (planetId === 'decimal') return '0.1'
-  if (planetId === 'fraction') return '1/2'
-  if (planetId === 'multiply') {
-    return '×'
-  }
-  if (planetId === 'add') {
-    return '+'
-  }
-  if (planetId === 'divide') {
-    return '÷'
-  }
-  return '-'
-}
 
 export function HomePage() {
   const { saveData, updateSaveData } = useSaveData()
@@ -41,19 +27,18 @@ export function HomePage() {
   return (
     <AppShell
       title="ホーム"
+      className="voyage-home"
       rightAction={
         <button className="top-help-button" type="button" onClick={() => setTutorialOpen(true)}>
           あそびかた
         </button>
       }
     >
-      <HomePlayerStrip />
-
       <section className="home-star-select" aria-labelledby="home-star-title">
         <div className="home-star-heading">
           <p className="welcome">けいさんのほし</p>
           <h2 id="home-star-title">ほしをえらぶ</h2>
-          <p className="title-line">さいしょに ほしをえらんでから、あそびかたをえらぼう。</p>
+          <p className="title-line">きょうは どの けいさんに する？</p>
         </div>
 
         <div className="planet-grid home-planet-grid">
@@ -67,14 +52,14 @@ export function HomePage() {
             const content = (
               <>
                 <span className="planet-orb home-planet-orb" aria-hidden="true">
-                  {planetSymbol(planet.id)}
+                  {planetSigns[planet.id].symbol}
                 </span>
                 <span className="planet-copy">
                   <strong>{planet.name}</strong>
-                  <small>{planet.theme.motif}</small>
+                  <small className="planet-example">{planetSigns[planet.id].example}</small>
                 </span>
                 <span className="planet-status">
-                  {planet.status === 'live' ? 'あそべる' : 'じゅんびちゅう'}
+                  {planet.status === 'live' ? <span aria-hidden="true">▶</span> : 'じゅんびちゅう'}
                 </span>
               </>
             )
@@ -100,6 +85,8 @@ export function HomePage() {
           })}
         </div>
       </section>
+
+      <HomePlayerStrip />
 
       <section className="home-card-grid home-common-actions" aria-label="きょうつうメニュー">
         <Link className="home-menu-card" to="/custom" aria-label="カスタム">

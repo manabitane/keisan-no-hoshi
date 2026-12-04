@@ -141,17 +141,19 @@ export function ReviewPage() {
     setFeedback(correct ? 'correct' : 'incorrect')
     if (correct) {
       playCorrectSound(saveData.settings.soundEnabled)
+      timeoutRef.current = window.setTimeout(() => advance(nextResults, nextScoreState), 700)
     }
-    timeoutRef.current = window.setTimeout(() => {
-      if (nextResults.length >= reviewGoal) {
-        finish(nextResults, nextScoreState)
-      } else {
-        setQuestion(createReviewQuestion(nextResults.length, nextResults))
-        setFeedback('idle')
-        setHintUsed(false)
-        startedAtRef.current = Date.now()
-      }
-    }, 700)
+  }
+
+  function advance(nextResults: AnswerResult[], nextScoreState: ScoreState) {
+    if (nextResults.length >= reviewGoal) {
+      finish(nextResults, nextScoreState)
+      return
+    }
+    setQuestion(createReviewQuestion(nextResults.length, nextResults))
+    setFeedback('idle')
+    setHintUsed(false)
+    startedAtRef.current = Date.now()
   }
 
   return (
@@ -230,6 +232,11 @@ export function ReviewPage() {
               <MathQuestion question={question}/>
           </h2>
           <GameFeedback state={feedback} correctAnswer={question.answer} />
+          {feedback === 'incorrect' && (
+            <button className="primary-action wide" type="button" onClick={() => advance(results, scoreState)}>
+              {results.length >= reviewGoal ? 'けっかを みる' : 'つぎの もんだいへ'}
+            </button>
+          )}
           <AnswerControls
             question={question}
             answerMode="choice"

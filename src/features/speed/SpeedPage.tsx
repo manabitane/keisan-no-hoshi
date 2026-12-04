@@ -145,6 +145,7 @@ export function SpeedPage() {
     maxCombo: 0,
   })
   const startedAtRef = useRef(Date.now())
+  const deadlineRef = useRef(0)
   const finishedRef = useRef(false)
 
   const sortedStages = useMemo(
@@ -224,6 +225,10 @@ export function SpeedPage() {
           },
         }
       : rawSummary
+    if (results.length === 0) {
+      navigate('/result', { state: { summary: { ...summary, earnedCoins: 0, earnedExp: 0 } } })
+      return
+    }
     const applied = applySessionResult(saveData, summary, {
       rewardBudgetPaused: rewardBudgetReached,
     })
@@ -255,7 +260,7 @@ export function SpeedPage() {
       return undefined
     }
     const interval = window.setInterval(() => {
-      setTimeLeft((current) => Math.max(0, current - 1))
+      setTimeLeft(Math.max(0, Math.ceil((deadlineRef.current - performance.now()) / 1000)))
     }, 1000)
     return () => window.clearInterval(interval)
   }, [phase])
@@ -349,6 +354,7 @@ export function SpeedPage() {
 
   function startGame() {
     finishedRef.current = false
+    deadlineRef.current = performance.now() + durationSeconds * 1000
     setPhase('running')
     setTimeLeft(durationSeconds)
     setQuestion(createQuestion([]))
@@ -369,7 +375,14 @@ export function SpeedPage() {
   }
 
   function handleAnswer(answer: AnswerValue) {
-    if (phase !== 'running' || feedback !== 'idle' || timeLeft <= 0) {
+    if (phase !== 'running' || finishedRef.current) {
+      return
+    }
+    if (performance.now() >= deadlineRef.current) {
+      finish()
+      return
+    }
+    if (feedback !== 'idle') {
       return
     }
     const correct = isCorrectAnswer(question, answer)

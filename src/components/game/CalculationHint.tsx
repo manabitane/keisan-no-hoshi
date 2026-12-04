@@ -60,10 +60,12 @@ export function CalculationHint({ question, onOpen }: { question: Question; onOp
               {hint.groups.map((group, index) => (
                 <div
                   className={`hint-number-group ${group.kind}`}
+                  style={fact?.operation === 'division' && group.kind === 'remaining' ? { gridColumn: '1 / -1' } : undefined}
                   key={index}
                   aria-label={`${group.label} ${group.count}こ`}
                 >
                   <span>{group.label}</span>
+                  {fact?.operation === 'division' && group.kind === 'remaining' && <small>くみに 入らない分</small>}
                   <div className="hint-dots" aria-hidden="true">
                     {Array.from({ length: Math.min(10, group.count) }, (_, dot) => (
                       <i key={dot} />
