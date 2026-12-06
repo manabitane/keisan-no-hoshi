@@ -2250,7 +2250,7 @@ npm run build
 ## 追加・登録
 
 - 正式名は「けいさんのほし」、langはja。内部package名、HashRouter、公開URL `https://manabitane.jp/math-planet/` と既存保存キーは維持する。
-- `src/pwa/config.ts` のAPP_BASEをbase/manifest/SW登録で共有。manifest id/start_url/scopeは `/math-planet/`、displayはstandalone、orientationは固定しない。
+- ViteのbaseをHTML資産・manifestの起動先とscope・SW登録で共有する。既定は `/math-planet/`、GitHub Pagesの `--mode github-pages` は `/keisan-no-hoshi/`。manifest idは `/math-planet/` のまま、displayはstandalone、orientationは固定しない。
 - PNG 192/512、中央を縮めたmaskable 512、Apple 180、オリジナルSVG faviconを用意する。
 - vite-plugin-pwa 2.0.0（Vite 8対応）でgenerateSW/promptを使用する。登録はmain入口の単一サービスから行い、React StrictModeで重複させない。自動register注入と自動再読み込みはしない。
 - beforeinstallprompt受信時のみ直接追加できる。イベントはキャンセル・失敗でも再利用しない。UAは手順の案内用であり、対応能力を推測する根拠にはしない。
@@ -2297,6 +2297,12 @@ npm run build
 - 入門のたし・ひきは4択の誤答もその数域内にする。あまりありの4択には商が一致しあまりだけ違う候補を入れる。わり算ヒントは各組の個数と配り切れない個数を分ける。分数・小数は可視の式と対応する日本語の読み上げ名を持つ。
 - 復習で間違えたら正解を表示したまま待ち、自分で次に進む。結果から学習した星へ戻れ、指定エリアの再練習ができる。スピードは単調時計の締切以降に受けた解答を採点せず、0回答の終了は報酬・実績の対象外。
 - SaveData v15・保存キー・バックアップ・PWA設定・公開URLは据え置き。模擬レビューと画像の採否は [Phase 19 レビュー](PHASE19_REVIEW.md) を参照。
+
+# 25.38 Phase 19.1：新版のホーム画面起動とスマホ表示
+
+- GitHub Pagesの新版は専用ビルドモードを使う。manifestの起動先、SWとオフラインの対象、アプリ内共有URLを同じ配信パスに揃える。公開版はコミットSHAを更新識別子に使用する。
+- 旧版のドメイン・URL・配信設定は触らない。manifest idとSaveData v15・保存キーは維持する。ドメイン間で学習記録は自動移行しない。起動先を古いパスで記録したショートカットが残る場合は、ブラウザから新版を開いて記録を確認し、JSONバックアップを取ってからホーム画面追加を案内する。
+- スマホではUFOの円盤とドームに共通の座標を用い、名前とは別の列に表示する。カスタムの装備確認窓は小さくしてアイテム領域を確保する。短い画面ではプレイ中に必要に応じて縦にスクロールでき、下段の解答もタップできる。
 
 # 26. 完了報告の形式
 

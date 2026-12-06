@@ -73,10 +73,10 @@ describe('PWA capabilities and update gates', () => {
         .querySelector('title')?.textContent,
     ).toBe(APP_NAME)
   })
-  it('keeps a stable, sanitized application identity without onboarding/hash/query', () => {
-    expect(APP_BASE).toBe('/math-planet/')
-    expect(appLaunchUrl('https://manabitane.jp')).toBe(
-      'https://manabitane.jp/math-planet/',
+  it('shares the current build path without the onboarding route, query, or hash', () => {
+    expect(APP_BASE).toBe(import.meta.env.BASE_URL)
+    expect(appLaunchUrl('https://manabitane.jp/page?temp=1#/onboarding')).toBe(
+      `https://manabitane.jp${APP_BASE}`,
     )
   })
   it('uses the captured browser install event only once, including cancellation', async () => {

@@ -1,24 +1,25 @@
-import { defineConfig } from 'vitest/config'
+import { defineConfig, type ViteUserConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { readdir, stat, writeFile } from 'node:fs/promises'
 import { getManifest } from 'workbox-build'
 import {
-  APP_BASE,
   APP_CACHE_PREFIX,
   APP_ICONS,
   APP_NAME,
   APP_THEME_COLOR,
-} from './src/pwa/config'
+} from './src/pwa/identity'
 
 declare const self: {
   location: { origin: string }
   registration: { scope: string }
 }
 
-// https://vite.dev/config/
-export default defineConfig({
-  base: APP_BASE,
+const legacyBase = '/math-planet/'
+const githubPagesBase = '/keisan-no-hoshi/'
+
+const createConfig = (base: string): ViteUserConfig => ({
+  base,
   define: {
     __PWA_BUILD_ID__: JSON.stringify(
       process.env.PWA_BUILD_ID ?? 'phase-18.1-ui',
@@ -30,7 +31,7 @@ export default defineConfig({
       strategies: 'generateSW',
       injectRegister: false,
       registerType: 'prompt',
-      scope: APP_BASE,
+      scope: base,
       filename: 'sw.js',
       includeAssets: [
         'icons.svg',
@@ -39,12 +40,13 @@ export default defineConfig({
         'pwa-coordination.js',
       ],
       manifest: {
-        id: APP_BASE,
+        // Keep the installed app's identity on its origin even when its entry changes.
+        id: legacyBase,
         name: APP_NAME,
         short_name: APP_NAME,
         lang: 'ja',
-        start_url: APP_BASE,
-        scope: APP_BASE,
+        start_url: base,
+        scope: base,
         display: 'standalone',
         theme_color: APP_THEME_COLOR,
         background_color: APP_THEME_COLOR,
@@ -78,8 +80,8 @@ export default defineConfig({
         importScripts: ['pwa-coordination.js'],
         globPatterns: ['index.html', 'assets/*.js', 'assets/*.css'],
         navigateFallback: 'index.html',
-        navigateFallbackAllowlist: [new RegExp(`^${APP_BASE}`)],
-        navigateFallbackDenylist: [new RegExp(`^${APP_BASE}(?:assets|icons)/`)],
+        navigateFallbackAllowlist: [new RegExp(`^${base}`)],
+        navigateFallbackDenylist: [new RegExp(`^${base}(?:assets|icons)/`)],
         runtimeCaching: [
           {
             urlPattern: ({ request, url }) =>
@@ -100,6 +102,11 @@ export default defineConfig({
     }),
     {
       name: 'pwa-cache-audit',
+      apply: 'build',
+      configResolved(config) {
+        if (config.base !== base)
+          throw new Error('Choose the PWA path via Vite mode; do not override it with --base.')
+      },
       closeBundle: {
         sequential: true,
         order: 'post',
@@ -121,14 +128,14 @@ export default defineConfig({
           const files = []
           for (const entry of manifestEntries)
             files.push({
-              url: `${APP_BASE}${entry.url}`,
+              url: `${base}${entry.url}`,
               bytes: (await stat(`dist/${entry.url}`)).size,
             })
           const workerFiles = []
           for (const name of await readdir('dist')) {
             if (name === 'sw.js' || /^workbox-.*\.js$/.test(name))
               workerFiles.push({
-                url: `${APP_BASE}${name}`,
+                url: `${base}${name}`,
                 bytes: (await stat(`dist/${name}`)).size,
               })
           }
@@ -162,3 +169,7 @@ export default defineConfig({
     maxWorkers: 1,
   },
 })
+
+export default defineConfig(({ mode }) =>
+  createConfig(mode === 'github-pages' ? githubPagesBase : legacyBase),
+)

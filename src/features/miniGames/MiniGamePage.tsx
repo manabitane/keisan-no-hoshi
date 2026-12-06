@@ -853,7 +853,7 @@ export function MiniGamePage({ variant }: { variant: MiniGameVariant }) {
   const limitPercent = Math.max(0, Math.round((timeLeftMs / battleTimeLimitMs) * 100))
 
   return (
-    <AppShell title={config.title} backTo={backTo} className="game-shell">
+    <AppShell title={config.title} backTo={backTo} className="game-shell mini-game-shell">
       <section
         className={`mission-companion mini-game-command mini-game-command-${variant}`}
         aria-label={config.title}

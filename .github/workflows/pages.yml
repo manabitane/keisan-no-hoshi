@@ -33,7 +33,9 @@ jobs:
         run: npm ci
 
       - name: Build
-        run: npm run build -- --base=/keisan-no-hoshi/
+        run: npm run build -- --mode github-pages
+        env:
+          PWA_BUILD_ID: ${{ github.sha }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

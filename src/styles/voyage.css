@@ -123,3 +123,182 @@ dialog.tutorial-modal::backdrop { background: rgb(2 10 24 / 76%); }
   .voyage-home .home-star-heading { min-height: 130px; padding: 16px; }
   .voyage-home .home-star-heading h2 { font-size: 1.7rem; }
 }
+.home-character-window {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  justify-items: center;
+  min-height: 0;
+  gap: 12px;
+}
+
+.home-character-window .kukucchi {
+  width: var(--kukucchi-ring-size);
+  min-height: var(--kukucchi-ring-size);
+  --kukucchi-ship-top-ratio: 0.54;
+  transform: none;
+}
+
+/* Align the dome and disc in the same square even in a narrow preview. */
+.home-character-window .ufo-ring {
+  width: var(--kukucchi-ring-size);
+}
+
+.home-character-window .ufo-cockpit {
+  width: calc(var(--kukucchi-ring-size) * var(--kukucchi-cockpit-width-ratio));
+  height: calc(var(--kukucchi-ring-size) * var(--kukucchi-cockpit-height-ratio));
+}
+
+.home-character-window .kukucchi-body {
+  width: calc(var(--kukucchi-ring-size) * var(--kukucchi-body-width-ratio));
+}
+
+.home-character-window .character-window-copy {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 760px) {
+  .home-character-window {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto;
+    justify-items: start;
+    padding: 12px;
+  }
+
+  .home-character-window .kukucchi {
+    --kukucchi-ring-size: 112px;
+  }
+}
+
+@media (max-width: 560px), (max-height: 520px) {
+  .custom-character-window {
+    min-height: 0;
+    padding: 12px;
+  }
+
+  .custom-character-window .kukucchi {
+    --kukucchi-ring-size: 148px;
+    width: var(--kukucchi-ring-size);
+    min-height: var(--kukucchi-ring-size);
+  }
+
+  .custom-inventory-panel {
+    max-height: max(360px, calc(100dvh - 78px));
+  }
+
+  .custom-star-filter {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .custom-star-filter button {
+    padding-inline: 4px;
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 480px), (max-height: 560px) {
+  /* Let the document scroll before any answer or control can be clipped. */
+  .game-shell,
+  .game-shell main,
+  .game-shell .game-panel,
+  .game-shell .boss-arena {
+    height: auto;
+    overflow: visible;
+  }
+
+  .game-shell .game-panel,
+  .game-shell .boss-arena {
+    flex: 1 0 auto;
+  }
+
+  .mini-game-shell .mini-game-command {
+    grid-template-columns: 68px minmax(0, 1fr) auto;
+    align-items: center;
+    text-align: start;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .mini-game-shell .mini-game-command .kukucchi {
+    --kukucchi-ring-size: 64px;
+    --kukucchi-ring-border: 4px;
+    --kukucchi-ship-border: 2px;
+    width: 64px;
+    max-height: none;
+    transform: none;
+  }
+
+  .mini-game-shell .mini-game-command .ufo-ring {
+    width: var(--kukucchi-ring-size);
+  }
+
+  .mini-game-shell .mini-game-command .ufo-light {
+    width: 4px;
+    height: 4px;
+    bottom: 15%;
+  }
+
+  .mini-game-shell .mini-game-command .light-a { left: 12%; }
+  .mini-game-shell .mini-game-command .light-b { left: 34%; }
+  .mini-game-shell .mini-game-command .light-c { right: 34%; }
+  .mini-game-shell .mini-game-command .light-d { right: 12%; }
+
+  .mini-game-shell .mini-game-command .antenna {
+    top: -12px;
+    height: 14px;
+    width: 3px;
+  }
+
+  .mini-game-shell .mini-game-command .antenna::before {
+    width: 8px;
+    height: 8px;
+  }
+
+  .mini-game-shell .mini-game-command :is(.eye, .mouth, .belly, .kukucchi-shadow),
+  .mini-game-shell .mini-game-command :is(.welcome, .title-line) {
+    display: none;
+  }
+
+  .mini-game-shell .mini-game-command .eye {
+    display: block;
+    top: 8px;
+    width: 7px;
+    height: 7px;
+    border-width: 1px;
+  }
+
+  .mini-game-shell .mini-game-command :is(.left-eye, .antenna-left) { left: 18%; }
+  .mini-game-shell .mini-game-command :is(.right-eye, .antenna-right) { right: 18%; }
+
+  .mini-game-shell .mini-game-command :is(.mini-battle-monster, .mini-equipped-ufo) {
+    max-width: 100%;
+  }
+
+  .mini-game-shell .mini-game-command h2 { font-size: 1rem; }
+
+  .game-shell.mini-game-shell .mini-game-command-battle {
+    grid-template-areas: "monster copy meter";
+    max-height: none;
+  }
+
+  .game-shell.mini-game-shell .mini-game-command-battle .mini-game-meter {
+    grid-area: meter;
+    grid-template-columns: 1fr;
+    min-height: 48px;
+    max-height: none;
+  }
+
+  .mini-game-shell .mini-game-meter {
+    grid-column: auto;
+    grid-template-columns: auto;
+    min-height: 48px;
+    min-width: 50px;
+    max-width: 9ch;
+    padding: 5px;
+  }
+
+  .mini-game-shell .mini-game-meter span { display: none; }
+  .mini-game-shell .mini-game-meter strong { font-size: 1.15rem; }
+  .mini-game-shell .mini-game-meter small { font-size: 0.72rem; }
+  .mini-game-shell .boss-time > span { color: #294157; }
+}
