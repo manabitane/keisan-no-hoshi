@@ -374,6 +374,9 @@ export function PlanetMenuPage() {
               </div>
             )}
             <div className="expedition-actions">
+              <Link className="atlas-link" to={`/growth?planet=${planet.id}`}>
+                せいちょうマップ<span aria-hidden="true">→</span>
+              </Link>
               <Link className="primary-action" to={learningTarget.href}>
                 つぎのいっぽ
               </Link>

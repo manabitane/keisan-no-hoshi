@@ -100,6 +100,17 @@ describe('app flow', () => {
     expect(await screen.findByText('0/3')).toBeInTheDocument()
   })
 
+  it('opens the chart from home, selects an area and goes to matching practice', async () => {
+    const user = await completeOnboarding()
+    expect(screen.getByText('こんしゅうの めあて')).toBeInTheDocument()
+    await user.click(screen.getByRole('link', { name: 'せいちょうマップ' }))
+    await user.click(await screen.findByRole('button', { name: 'かけざん' }, { timeout: 8000 }))
+    await user.click(screen.getByRole('button', { name: '9のだん、これから' }))
+    expect(document.querySelectorAll('.atlas-tools button:disabled')).toHaveLength(3)
+    await user.click(screen.getByRole('link', { name: 'ここを れんしゅう' }))
+    expect(await screen.findByRole('button', { name: /9のだん/, pressed: true })).toBeInTheDocument()
+  })
+
   it('moves from onboarding to home and saves settings', async () => {
     const user = await completeOnboarding()
     expect(screen.getByRole('contentinfo')).toHaveTextContent(

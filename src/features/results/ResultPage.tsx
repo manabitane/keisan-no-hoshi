@@ -311,6 +311,8 @@ export function ResultPage() {
     ? currentProgress.gainedInLevel
     : currentExpStep?.toExp ?? currentProgress.gainedInLevel
   const displayedLevelSpan = currentExpStep?.levelSpan ?? levelSpan
+  const weekWins = detailStrings(summary, 'weekWins')
+  const upgrades = detailStrings(summary, 'upgrades')
 
   return (
     <AppShell title="けっか">
@@ -336,6 +338,14 @@ export function ResultPage() {
         <section className="reward-paused-card school-reward-card" aria-live="polite">
           <strong>マスター！すごい！</strong>
           <span>とくいな式は ごほうび少なめ（{schoolRewardScalePercent}%）</span>
+        </section>
+      ) : null}
+
+      {weekWins.length || upgrades.length ? (
+        <section className="growth-celebration" aria-label="ぼうけんの きろく">
+          {weekWins.map(goal => <p key={goal}>こんしゅうの めあて「{goal}」たっせい！</p>)}
+          {upgrades.map(part => <p key={part}>うちゅうせんに「{part}」が ついたよ！</p>)}
+          <Link className="atlas-link" to={`/growth?planet=${menuPlanet}`}>せいちょうマップ<span aria-hidden="true">→</span></Link>
         </section>
       ) : null}
 

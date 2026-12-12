@@ -18,6 +18,7 @@ export function KukucchiCharacter({
   mood = 'happy',
   level = 1,
   visual,
+  shipStage = 0,
   buddyContent,
   reduceMotion = false,
   label = 'くくっち',
@@ -25,6 +26,7 @@ export function KukucchiCharacter({
   mood?: 'happy' | 'thinking' | 'cheer'
   level?: number
   visual?: KukucchiShipVisuals
+  shipStage?: number
   buddyContent?: ReactNode
   reduceMotion?: boolean
   label?: string
@@ -89,6 +91,29 @@ export function KukucchiCharacter({
     <div className={rootClassName} aria-label={label}>
       <div className="ufo-ring" data-preview-layers={homeShipPreviewLayers.join('>')}>
         <span className="kukucchi-window-layer" data-preview-layer="window" aria-hidden="true" />
+        {shipStage > 0 && (
+          <svg className="ship-upgrades" viewBox="0 0 100 100" aria-hidden="true" data-stage={shipStage}>
+            {shipStage >= 3 && (
+              <g fill="none" stroke="#ffdb64" strokeWidth="2">
+                <circle cx="50" cy="50" r="48" strokeDasharray="18 3 2 3" />
+                <path d="M29 92 Q50 102 71 92" stroke="#fff6bf" />
+              </g>
+            )}
+            <g stroke="#193d61" strokeWidth="1.5" strokeLinejoin="round">
+              <path fill="#71e8f2" d="M29 62 3 33 6 56 18 69Z M71 62 97 33 94 56 82 69Z" />
+              <path fill="#fff" d="M25 64 4 48 7 63 22 72Z M75 64 96 48 93 63 78 72Z" />
+              <path fill="#ffbc48" d="M10 54 17 60 12 61Z M90 54 83 60 88 61Z" />
+              {shipStage >= 2 && (
+                <g transform="rotate(35 77 25)">
+                  <path d="M77 16V40" stroke="#a9fbff" strokeWidth="3" />
+                  <path fill="#ffd56e" d="M66 20 Q77 39 88 20Z" />
+                  <circle cx="77" cy="14" r="3.7" fill="#ff7a75" />
+                  <path d="M70 10Q77 3 84 10" stroke="#b2fffe" fill="none" strokeWidth="2" />
+                </g>
+              )}
+            </g>
+          </svg>
+        )}
         <div className="ufo-ship" data-preview-layer="ufo">
           <span className="ufo-landing-gear gear-left" aria-hidden="true" />
           <span className="ufo-landing-gear gear-center" aria-hidden="true" />

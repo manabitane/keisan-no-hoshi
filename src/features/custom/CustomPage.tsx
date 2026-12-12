@@ -9,6 +9,7 @@ import { SubtractionMonsterSprite } from '../../components/collection/Subtractio
 import { DivisionMonsterSprite } from '../../components/collection/DivisionMonsterSprite'
 import { TitleEmblem } from '../../components/collection/TitleEmblem'
 import { UfoBadge } from '../../components/collection/UfoBadge'
+import { shipGrowth } from '../../game-engine/learning/growth'
 import { KukucchiCharacter } from '../../components/character/KukucchiCharacter'
 import { getLevelIconById, getUnlockedLevelIcons } from '../../data/levelIcons'
 import { getAdditionMonsterById } from '../../data/additionMonsters'
@@ -246,6 +247,7 @@ export function CustomPage() {
               level={saveData.player?.level ?? 1}
               mood="happy"
               visual={visual}
+              shipStage={shipGrowth(saveData.progress.facts).stage}
               buddyContent={buddyContent}
               label={characterName}
             />

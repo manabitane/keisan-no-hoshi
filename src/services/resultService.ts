@@ -9,6 +9,7 @@ import { allGekimuzuTitle } from '../data/bosses'
 import { sessionRecordScope } from '../game-engine/scoring/sessionRecords'
 import { refreshMissionsIfNeeded, updateMissionProgress } from '../game-engine/missions/missions'
 import { planetOperations } from '../game-engine/learning/planetLearning'
+import { shipGrowth, shipTools, weeklyProgress } from '../game-engine/learning/growth'
 import { expToLevel } from '../game-engine/rewards/rewards'
 import { applyRewardBudgetToSummary } from '../game-engine/school/dailyUsage'
 import { applySchoolRewardTaperingToSummary } from '../game-engine/school/schoolMode2'
@@ -200,6 +201,14 @@ export function applySessionResult(
     effectiveSummary.finishedAt,
   )
   const nextSave = finalTitleResult.save
+  const finished = new Date(effectiveSummary.finishedAt)
+  const beforeWeek = weeklyProgress(save.progress.history, finished)
+  const afterWeek = weeklyProgress(nextSave.progress.history, finished)
+  const weekWins = afterWeek.missions
+    .filter(({ value, target }, i) => value >= target && beforeWeek.missions[i].value < target)
+    .map(mission => mission.label)
+  const upgrades = shipTools.slice(shipGrowth(save.progress.facts).stage, shipGrowth(facts).stage)
+    .map(tool => tool.name)
   const summaryNewTitles = finalTitleResult.granted
     ? Array.from(new Set([...newTitles, allGekimuzuTitle]))
     : newTitles
@@ -208,6 +217,11 @@ export function applySessionResult(
     save: nextSave,
     summary: {
       ...effectiveSummary,
+      details: {
+        ...effectiveSummary.details,
+        weekWins,
+        upgrades,
+      },
       newTitles: summaryNewTitles,
       bestUpdated,
       weakFacts: getWeakFacts(

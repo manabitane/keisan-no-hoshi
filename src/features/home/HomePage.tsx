@@ -8,6 +8,7 @@ import { planetSigns } from '../../data/planetSigns'
 import { useSaveData } from '../../hooks/useSaveData'
 import { HomePlayerStrip } from './HomePanels'
 import { PwaHomePanel } from '../../pwa/PwaPanel'
+import { WeeklyMissions } from '../growth/WeeklyMissions'
 
 export function HomePage() {
   const { saveData, updateSaveData } = useSaveData()
@@ -86,6 +87,7 @@ export function HomePage() {
         </div>
       </section>
 
+      <WeeklyMissions />
       <HomePlayerStrip />
 
       <section className="home-card-grid home-common-actions" aria-label="きょうつうメニュー">

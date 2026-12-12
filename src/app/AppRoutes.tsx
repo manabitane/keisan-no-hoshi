@@ -51,6 +51,7 @@ const ShopPage = lazy(() =>
     default: module.ShopPage,
   })),
 )
+const GrowthPage = lazy(() => import('../features/growth/GrowthPage'))
 const SpeedPage = lazy(() =>
   import('../features/speed/SpeedPage').then((module) => ({
     default: module.SpeedPage,
@@ -89,6 +90,10 @@ export function AppRoutes() {
               <HomePage />
             </RequireProfile>
           }
+        />
+        <Route
+          path="/growth"
+          element={<RequireProfile><GrowthPage /></RequireProfile>}
         />
         <Route
           path="/games"

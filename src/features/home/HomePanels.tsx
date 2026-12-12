@@ -33,6 +33,7 @@ import { useSaveData } from '../../hooks/useSaveData'
 import { titleLabel } from '../../game-engine/rewards/titles'
 import type { PlanetId } from '../../data/planets'
 import { planetOperations } from '../../game-engine/learning/planetLearning'
+import { shipGrowth } from '../../game-engine/learning/growth'
 
 function renderSelectedBuddy(selectionId: string | null) {
   const numericMonster = selectionId?.startsWith('numeric-monster:') ? getNumericMonsterById(selectionId.slice('numeric-monster:'.length)) : undefined
@@ -93,6 +94,23 @@ export function HomePlayerStrip() {
   )
 }
 
+export function EquippedShip() {
+  const { saveData } = useSaveData()
+  const { player, progress } = saveData
+  const ufo = getUfoById(progress.equippedUfoId)
+  return (
+    <KukucchiCharacter
+      reduceMotion={saveData.settings.reduceMotion}
+      level={player?.level ?? 1}
+      mood="happy"
+      visual={getHomeShipPreviewVisuals(progress.equippedItems, ufo?.variant)}
+      shipStage={shipGrowth(progress.facts).stage}
+      buddyContent={renderSelectedBuddy(coerceEquippedBuddyId(saveData))}
+      label={player?.characterName ?? defaultCharacterName}
+    />
+  )
+}
+
 export function PlayerCommandPanel({
   className = '',
   planet,
@@ -102,13 +120,6 @@ export function PlayerCommandPanel({
 }) {
   const { saveData } = useSaveData()
   const player = saveData.player
-  const equippedUfo = getUfoById(saveData.progress.equippedUfoId)
-  const characterVisuals = getHomeShipPreviewVisuals(
-    saveData.progress.equippedItems,
-    equippedUfo?.variant,
-  )
-  const equippedBuddyId = coerceEquippedBuddyId(saveData)
-  const buddyContent = renderSelectedBuddy(equippedBuddyId)
   const playerIcon = getPlayerIcon(player?.icon)
   const levelIcon = getLevelIconById(player?.icon)
   const crewTitle = titleLabel(player?.currentTitle)
@@ -176,14 +187,7 @@ export function PlayerCommandPanel({
       </div>
 
       <aside className="character-window home-character-window" aria-label="くくっち">
-        <KukucchiCharacter
-          reduceMotion={saveData.settings.reduceMotion}
-          level={player?.level ?? 1}
-          mood="happy"
-          visual={characterVisuals}
-          buddyContent={buddyContent}
-          label={characterName}
-        />
+        <EquippedShip />
         <TitleEmblem title={crewTitle} className="ship-title-badge" />
         <div className="character-window-copy ship-name-only">
           <strong className="character-name-line">{characterName}</strong>
