@@ -2276,8 +2276,8 @@ legend {
   content: '';
 }
 
-.line-goal {
-  color: var(--sun) !important;
+.visual-line .line-goal {
+  color: var(--sun);
 }
 
 .visual-addition,
@@ -7021,97 +7021,6 @@ legend {
   overflow: hidden;
 }
 
-.game-shell .speed-companion .kukucchi {
-  width: 62px;
-  max-height: 58px;
-  transform: none;
-}
-
-.game-shell .speed-companion .ufo-ring {
-  width: 62px;
-  border-width: 4px;
-}
-
-.game-shell .speed-companion .ufo-cockpit {
-  width: 39px;
-  height: 29px;
-  border-width: 3px;
-}
-
-.game-shell .speed-companion .kukucchi-body {
-  width: 25px;
-}
-
-.game-shell .speed-companion .antenna {
-  top: -15px;
-  height: 17px;
-}
-
-.game-shell .speed-companion .antenna-left {
-  left: 6px;
-}
-
-.game-shell .speed-companion .antenna-right {
-  right: 6px;
-}
-
-.game-shell .speed-companion .eye {
-  top: 9px;
-  width: 9px;
-  height: 9px;
-  border-width: 2px;
-}
-
-.game-shell .speed-companion .left-eye {
-  left: 7px;
-}
-
-.game-shell .speed-companion .right-eye {
-  right: 7px;
-}
-
-.game-shell .speed-companion .mouth {
-  bottom: 7px;
-  width: 14px;
-  height: 7px;
-}
-
-.game-shell .speed-companion .belly {
-  display: none;
-}
-
-.game-shell .speed-companion .ufo-ship {
-  top: 36px;
-  width: 56px;
-  height: 17px;
-  border-width: 3px;
-}
-
-.game-shell .speed-companion .ufo-light {
-  width: 6px;
-  height: 6px;
-}
-
-.game-shell .speed-companion .light-a {
-  left: 12px;
-}
-
-.game-shell .speed-companion .light-b {
-  left: 26px;
-}
-
-.game-shell .speed-companion .light-c {
-  right: 26px;
-}
-
-.game-shell .speed-companion .light-d {
-  right: 12px;
-}
-
-.game-shell .speed-companion .kukucchi-shadow {
-  display: none;
-}
-
 .game-shell .speed-companion h2 {
   font-size: clamp(1.15rem, 4vw, 1.7rem);
   line-height: 1.05;
@@ -7274,17 +7183,9 @@ legend {
 }
 
 .learn-game-shell .game-panel {
-  display: grid;
-  grid-template-rows:
-    auto
-    auto
-    minmax(0, 0.82fr)
-    auto
-    auto
-    minmax(112px, 0.72fr)
-    auto;
+  flex: 1 0 auto;
+  justify-content: flex-start;
   gap: clamp(4px, 0.8dvh, 7px);
-  justify-content: stretch;
   padding: clamp(6px, 1.2dvh, 10px);
 }
 
@@ -7307,20 +7208,21 @@ legend {
 .learn-game-shell .visual-line,
 .learn-game-shell .visual-addition,
 .learn-game-shell .visual-reading {
-  min-height: 0;
+  min-height: min-content;
   max-height: none;
   margin: 0;
   padding: clamp(4px, 0.8dvh, 8px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .learn-game-shell .visual-groups {
   align-content: center;
+  gap: 3px;
 }
 
 .learn-game-shell .dot {
-  width: clamp(7px, 1.8dvh, 14px);
-  height: clamp(7px, 1.8dvh, 14px);
+  width: clamp(9px, 1.5dvh, 14px);
+  height: auto;
 }
 
 .learn-game-shell .visual-switches {
@@ -7342,8 +7244,10 @@ legend {
 
 .learn-game-shell .choice-grid {
   align-self: stretch;
-  grid-template-rows: repeat(2, minmax(48px, 1fr));
-  min-height: 0;
+  grid-template-rows: repeat(2, minmax(52px, 1fr));
+  min-height: 112px;
+  flex: 1 0 auto;
+  max-height: 224px;
 }
 
 .learn-game-shell .choice-button {
@@ -7354,7 +7258,7 @@ legend {
 }
 
 .learn-game-shell .game-actions {
-  min-height: 0;
+  margin-top: 0;
 }
 
 .game-shell .primary-action,
@@ -8099,14 +8003,6 @@ legend {
 
   .game-shell .mini-game-command-battle {
     max-height: clamp(112px, 22dvh, 140px);
-  }
-
-  .game-shell .learn-console {
-    grid-template-columns: 1fr;
-  }
-
-  .game-shell .learn-console .character-window {
-    display: none;
   }
 
   .game-shell .stage-grid {

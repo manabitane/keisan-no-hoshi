@@ -411,7 +411,7 @@ export function SpeedPage() {
     <AppShell
       title="すぴーど"
       backTo={backTo}
-      className={phase === 'running' ? 'game-shell' : 'mode-ready-shell speed-ready-shell'}
+      className={phase === 'running' ? 'game-shell speed-game-shell' : 'mode-ready-shell speed-ready-shell'}
     >
       {phase === 'ready' ? (
         <ModeStartScreen

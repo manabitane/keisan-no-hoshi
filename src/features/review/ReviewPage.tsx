@@ -22,12 +22,10 @@ import { applySessionResult } from '../../services/resultService'
 import type { AnswerResult, AnswerValue, Question, ScoreState } from '../../types/game'
 import { CalculationHint } from '../../components/game/CalculationHint'
 import { createId } from '../../utils/id'
-import { createPlanetReviewQuestion } from '../../game-engine/review/planetReview'
+import { createPlanetReviewQuestion, shortPracticeQueue } from '../../game-engine/review/planetReview'
 import { factsWithResults } from '../../game-engine/mastery/mastery'
 import { planetOperations } from '../../game-engine/learning/planetLearning'
 import type { PlanetId } from '../../data/planets'
-
-const reviewGoal = 6
 
 export function ReviewPage() {
   const navigate = useNavigate()
@@ -38,20 +36,21 @@ export function ReviewPage() {
       ? requestedPlanet
       : 'multiply'
   const operation = planetOperations[planet]
+  const shortPractice = searchParams.get('practice') === 'three'
+  const reviewGoal = shortPractice ? 3 : 6
   const { saveData, setSaveData } = useSaveData()
   const { rewardBudgetReached } = useDailyUsage()
   const reviewQueue = useMemo(
-    () =>
-      getReviewQueue(saveData.progress.facts, new Date(), reviewGoal, {
-        operation,
-      }),
-    [saveData.progress.facts, operation],
+    () => shortPractice
+      ? shortPracticeQueue(saveData.progress.facts, planet)
+      : getReviewQueue(saveData.progress.facts, new Date(), reviewGoal, { operation }),
+    [saveData.progress.facts, operation, planet, reviewGoal, shortPractice],
   )
   const monsters = useMemo(
     () => getWeakFacts(saveData.progress.facts, 6, { operation }),
     [saveData.progress.facts, operation],
   )
-  const [started, setStarted] = useState(false)
+  const [started, setStarted] = useState(shortPractice)
   const [hintUsed, setHintUsed] = useState(false)
   const [question, setQuestion] = useState(() =>
     createPlanetReviewQuestion({
@@ -85,6 +84,7 @@ export function ReviewPage() {
       facts: factsWithResults(saveData.progress.facts, completedResults),
       queue: reviewQueue,
       index,
+      repeatQueue: !shortPractice,
       schoolMode2Enabled: saveData.settings.schoolMode2Enabled,
       recentIncorrectCount: resultIncorrectStreak(completedResults),
     })
@@ -158,7 +158,7 @@ export function ReviewPage() {
 
   return (
     <AppShell
-      title={planet === 'multiply' ? 'にがてモンスター' : 'ふくしゅう'}
+      title={shortPractice ? 'きょうの3もん' : planet === 'multiply' ? 'にがてモンスター' : 'ふくしゅう'}
       backTo={`/planet/${planet}`}
       className={started ? 'game-shell' : ''}
     >

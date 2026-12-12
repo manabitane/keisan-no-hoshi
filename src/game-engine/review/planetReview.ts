@@ -18,6 +18,27 @@ import {
 import { parseFactId } from '../questions/factIds'
 import { isNumericAreaId, isNumericPlanetId, numericAreasForPlanet } from '../../data/numericAreas'
 import { generateAdaptiveNumericQuestion, numericQuestionFromFactId } from '../questions/numeric'
+import { planetOperations } from '../learning/planetLearning'
+import { getDueReviewFacts, getWeakFacts } from './weakFacts'
+import { isTokuiFact } from '../school/schoolMode2'
+
+export function shortPracticeQueue(
+  facts: Record<string, MultiplicationFactProgress>,
+  planet: PlanetId,
+  now = new Date(),
+): MultiplicationFactProgress[] {
+  const operation = planetOperations[planet]
+  const practiced = Object.values(facts)
+    .filter(fact => fact.lastAnsweredAt && parseFactId(fact.id)?.operation === operation)
+    .sort((a, b) => Date.parse(a.lastAnsweredAt!) - Date.parse(b.lastAnsweredAt!))
+  const weak = getWeakFacts(facts, 1, { operation })[0]
+  const strong = practiced.find(fact => fact !== weak && isTokuiFact(fact))
+  const due = getDueReviewFacts(facts, now, 3, { operation })
+  const older = [...due, ...practiced].find(fact => fact !== weak && fact !== strong)
+  return [...new Set([older, weak, strong, ...practiced])]
+    .filter((fact): fact is MultiplicationFactProgress => Boolean(fact))
+    .slice(0, 3)
+}
 
 export function questionForReviewFact(fact: MultiplicationFactProgress): Question | null {
   const parsed = parseFactId(fact.id)
@@ -53,6 +74,7 @@ export function createPlanetReviewQuestion({
   index,
   schoolMode2Enabled,
   recentIncorrectCount,
+  repeatQueue = true,
 }: {
   planet: PlanetId
   facts: Record<string, MultiplicationFactProgress>
@@ -60,8 +82,9 @@ export function createPlanetReviewQuestion({
   index: number
   schoolMode2Enabled: boolean
   recentIncorrectCount: number
+  repeatQueue?: boolean
 }): Question {
-  const fact = queue[index % Math.max(1, queue.length)]
+  const fact = queue[repeatQueue ? index % Math.max(1, queue.length) : index]
   if (fact && (!schoolMode2Enabled || recentIncorrectCount < 2)) {
     const question = questionForReviewFact(fact)
     if (question) return question

@@ -93,6 +93,65 @@
   display: none;
 }
 
+.learn-game-shell .practice-visual {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+}
+
+.learn-game-shell .visual-line {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding-inline: 0;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.learn-game-shell .visual-line span { min-width: 0; color: #184762; }
+.learn-game-shell .visual-line .line-goal { color: #a34e00; }
+.learn-game-shell .visual-line span:first-child::before { left: 50%; width: 50%; }
+.learn-game-shell .visual-line span:last-child::before { width: 50%; }
+.learn-game-shell .visual-line span::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: calc(50% - 1px);
+  width: 3px;
+  height: 11px;
+  background: var(--cyan);
+}
+
+.learn-game-shell .visual-switches { justify-content: center; }
+.learn-game-shell .visual-switches button { padding-inline: 5px; }
+.learn-game-shell .visual-addition { overflow-wrap: anywhere; }
+.input-practice .visual-toggle { flex: none; font-size: 0.9rem; padding: 4px; }
+.learn-game-shell .input-practice .keypad-output { min-height: 44px; overflow-wrap: anywhere; }
+.learn-game-shell .input-practice .key-button { min-height: 46px; padding: 4px; }
+.learn-game-shell .input-practice .key-submit { grid-column: auto; font-size: 1rem; }
+
+@media (max-height: 760px), (max-width: 480px) {
+  .learn-game-shell .question-prompt { font-size: 2rem; }
+  .learn-game-shell .input-practice .question-prompt {
+    position: sticky;
+    top: env(safe-area-inset-top, 0px);
+    z-index: 2;
+    background: #10273a;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 820px) {
+  .learn-game-shell .game-panel.input-practice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(258px, 0.9fr);
+    align-content: start;
+    align-items: start;
+  }
+  .input-practice > * { grid-column: 1; }
+  .input-practice > .keypad { grid-column: 2; grid-row: 1 / span 5; }
+  .input-practice > .game-actions { grid-column: 2; grid-row: 6; }
+}
+
 .calculation-hint-dialog {
   width: min(560px, calc(100vw - 24px));
   max-width: none;
@@ -185,4 +244,83 @@
 .route-loading {
   padding: 24px;
   text-align: center;
+}
+
+.choice-button:has(.remainder-value) {
+  padding-inline: 3px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+@media (max-width: 380px), (max-height: 480px) {
+  .choice-button:has(.remainder-value) { font-size: 1rem; }
+}
+
+.short-practice {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 16px;
+  margin-block: 12px;
+  padding: 12px 16px;
+  min-height: 56px;
+  border: 2px solid var(--planet-primary);
+  border-radius: 8px;
+  background: var(--planet-surface);
+  color: var(--planet-text);
+  text-decoration: none;
+}
+
+.short-practice strong { font-size: 1.15rem; }
+.short-practice span:last-child { font-size: 1.5rem; }
+.short-practice:hover { background: white; }
+
+@media (max-width: 480px) {
+  .short-practice { grid-template-columns: 1fr auto; }
+  .short-practice span:last-child { grid-area: 1 / 2 / 3; }
+}
+
+.recent-wins { color: #a7edd4; }
+.recent-wins ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  list-style: none;
+  padding: 0;
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.hint-retry, .family-recap {
+  margin-block: 14px;
+  padding: 12px;
+  color: #143946;
+  border-radius: 8px;
+  background: #ecfaf7;
+}
+.hint-retry summary { font-weight: 900; cursor: pointer; }
+.hint-retry h2 { text-align: center; }
+.hint-retry .choice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.family-recap h2 { color: inherit; text-shadow: none; font-size: 1.15rem; }
+.family-recap ol {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  gap: 3px;
+  padding: 0;
+}
+.family-recap li {
+  display: grid;
+  gap: 6px;
+  text-align: center;
+  padding: 6px 0;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  border-top: 4px solid #bacdce;
+}
+.family-recap .active { border-color: #12846d; }
+.family-prompt strong { display: block; margin-bottom: 4px; }
+@media (max-width: 380px) {
+  .family-recap ol { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }

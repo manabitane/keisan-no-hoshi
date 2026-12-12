@@ -39,6 +39,7 @@ import {
 } from '../../game-engine/settings/learningPreferences'
 import { BackupPanel } from '../../components/common/BackupPanel'
 import { PwaSettingsPanel } from '../../pwa/PwaPanel'
+import { FamilyRecap } from './FamilyRecap'
 
 const teacherSettingsCode = '9631'
 
@@ -403,6 +404,7 @@ export function SettingsPage() {
             </div>
           ) : (
             <div className="teacher-budget-panel">
+              <FamilyRecap progress={saveData.progress} />
               <h2>れんしゅうのせってい</h2>
               <div
                 className="segmented learning-preset-controls"

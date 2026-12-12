@@ -48,6 +48,9 @@ export function FractionValue({
 }
 
 export function MathValue({ value }: { value: AnswerValue }) {
+  if (typeof value === "object" && value.kind === "remainder") {
+    return <span className="remainder-value">{formatAnswerValue(value)}</span>;
+  }
   if (typeof value === "object" && value.kind === "decimal") {
     const text = formatAnswerValue(value);
     return (

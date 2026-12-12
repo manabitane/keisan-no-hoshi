@@ -157,13 +157,54 @@ dialog.tutorial-modal::backdrop { background: rgb(2 10 24 / 76%); }
   overflow-wrap: anywhere;
 }
 
+.home-command {
+  grid-template-columns: minmax(0, 1fr) minmax(200px, 24%);
+}
+
+.home-profile :is(.home-name-row, .home-title-block, .home-current-title) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.home-profile :is(.home-name-row, .home-mission-compact) h2 {
+  color: #16394e;
+  text-shadow: none;
+}
+
+.home-name-row h2 { font-size: 1.5rem; }
+.home-character-window,
+.custom-character-window { position: relative; top: auto; }
+
+/* Pin the preview panel, not the ship inside it, so the icon row stays reachable. */
+.custom-hub, .custom-preview-panel { max-height: none; overflow: visible; }
+.custom-character-window {
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  min-height: 0;
+}
+.custom-character-window .kukucchi {
+  width: var(--kukucchi-ring-size);
+  min-height: var(--kukucchi-ring-size);
+}
+.custom-character-window .ufo-ring { width: var(--kukucchi-ring-size); }
+
+@media (max-width: 960px) {
+  .home-command { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 760px) {
+  .home-profile { grid-template-columns: minmax(0, 1fr); }
+  .home-equipment-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .home-character-window {
     grid-template-columns: auto minmax(0, 1fr);
     grid-template-rows: auto;
+    align-items: center;
     justify-items: start;
     padding: 12px;
+    padding-right: 56px;
   }
+
+  .home-character-window .ship-title-badge { width: 36px; height: 36px; }
 
   .home-character-window .kukucchi {
     --kukucchi-ring-size: 112px;
@@ -196,8 +237,154 @@ dialog.tutorial-modal::backdrop { background: rgb(2 10 24 / 76%); }
   }
 }
 
+/* A growing keypad or hint must expand the page, not an inaccessible inner pane. */
+:is(.learn-game-shell, .speed-game-shell),
+:is(.learn-game-shell, .speed-game-shell) main,
+:is(.learn-game-shell, .speed-game-shell) .game-panel {
+  height: auto;
+  overflow: visible;
+}
+
+.speed-game-shell .game-panel { flex: 1 0 auto; }
+
+.game-shell .learn-run-console,
+.game-shell .speed-command {
+  margin-top: 0;
+  padding: 4px;
+  max-height: none;
+  align-items: center;
+}
+
+.game-shell .learn-run-console { grid-template-columns: minmax(0, 1fr) 76px; }
+.game-shell .learn-run-console .character-window {
+  display: grid;
+  grid-template-columns: 1fr;
+  position: relative;
+  top: auto;
+  justify-items: center;
+  padding: 2px;
+}
+
+.learn-run-status {
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  padding: 8px;
+}
+
+.game-shell .speed-command { grid-template-columns: minmax(300px, 1fr) minmax(0, 1fr); }
+.game-shell .speed-summary { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.game-shell .speed-command .speed-summary div { padding: 4px; align-content: center; }
+.game-shell .speed-command .speed-summary strong { font-size: 1.35rem; }
+.game-shell .speed-companion { grid-template-columns: 64px minmax(0, 1fr); padding: 4px; gap: 8px; }
+.speed-companion::before { display: none; }
+.speed-companion .belly { display: none; }
+.speed-companion .antenna { height: 20px; top: -18px; }
+.game-shell .speed-companion h2 { color: #16394e; text-shadow: none; }
+
+/* Keep the same 132px drawing coordinates for both compact views. */
+.game-shell :is(.speed-companion, .learn-run-console .character-window) .kukucchi {
+  --kukucchi-ring-size: 132px;
+  --kukucchi-ring-border: 6px;
+  --kukucchi-ship-border: 3px;
+  display: grid;
+  grid-template: 64px / 64px;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  min-height: 0;
+  max-height: none;
+  transform: none;
+}
+.game-shell :is(.speed-companion, .learn-run-console) .ufo-ring {
+  width: var(--kukucchi-ring-size);
+  scale: 0.48;
+}
+.game-shell :is(.speed-companion, .learn-run-console) .kukucchi-shadow { display: none; }
+.speed-game-shell .game-panel { justify-content: flex-start; gap: 12px; }
+.speed-game-shell .choice-grid { flex: 1 0 auto; max-height: 300px; }
+.speed-game-shell .game-panel .secondary-action.wide {
+  flex: none;
+  align-self: center;
+  width: min(100%, 220px);
+  margin-top: 8px;
+}
+
+@media (max-width: 760px), (max-height: 560px) {
+  .game-shell .speed-command { grid-template-columns: minmax(0, 1fr) 72px; }
+  .game-shell .speed-companion { grid-template-columns: 1fr; padding: 2px; }
+  .speed-companion > div:not(.kukucchi) { display: none; }
+  .game-shell .speed-command .speed-summary strong { font-size: 1.125rem; }
+  .game-shell .speed-command .speed-summary span { font-size: 0.75rem; }
+  .learn-run-status small { display: none; }
+}
+
+@media (min-width: 520px) and (max-height: 480px) {
+  .book-scroll-area .book-card { gap: 4px; padding: 8px; }
+  .book-scroll-area .book-card :is(h2, .boss-no) { font-size: 1rem; line-height: 1.25; }
+  .book-scroll-area .book-card :is(p, small) { font-size: 0.8rem; }
+  .book-scroll-area .book-pixel-icon { width: 60px; height: 52px; }
+  .custom-item-grid .custom-item-card { min-height: 170px; padding: 8px; }
+  .custom-item-grid .custom-item-emoji { width: 86px; height: 86px; }
+  .custom-item-grid .custom-item-sprite { max-height: 86px; }
+
+  .speed-game-shell { gap: 4px; }
+  .speed-game-shell main { gap: 4px; }
+  .speed-game-shell .speed-command { padding: 0; }
+  .speed-game-shell .game-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-content: center;
+    gap: 6px 10px;
+    padding: 6px;
+  }
+  .speed-game-shell .question-prompt { font-size: 2rem; }
+  .speed-game-shell .choice-grid { grid-column: 2; grid-row: 1 / span 3; }
+  .speed-game-shell .game-panel .secondary-action.wide { margin: 0; justify-self: center; }
+}
+
+@media (max-width: 560px), (max-height: 640px) {
+  :is(.book-tabs, .custom-star-filter, .custom-tab-bar) {
+    display: flex;
+    overflow-x: auto;
+    padding-bottom: 3px;
+  }
+  :is(.book-tabs, .custom-star-filter, .custom-tab-bar) button {
+    flex: 1 0 auto;
+    padding-inline: 10px;
+    white-space: nowrap;
+  }
+  .book-fixed-panel { top: 0; gap: 4px; padding-bottom: 4px; }
+  .book-fixed-panel .book-command { padding: 5px 8px; gap: 4px; }
+  .book-fixed-panel .book-command h2 { font-size: 0.92rem; margin: 0; }
+  .book-fixed-panel .welcome { display: none; }
+  .book-scroll-area { max-height: none; overflow: visible; }
+  .custom-inventory-panel { gap: 8px; padding: 8px; }
+}
+
+@media (max-height: 640px) {
+  /* Use one scroll surface when a sticky preview would leave no room for items. */
+  .custom-hub, .custom-preview-panel, .custom-inventory-panel, .custom-item-grid {
+    max-height: none;
+    min-height: 0;
+    overflow: visible;
+  }
+  .custom-hub { grid-template-columns: minmax(0, 1fr); }
+  .custom-preview-panel { position: static; }
+  .custom-inventory-panel {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+  }
+  .custom-tab-bar { position: sticky; top: 0; background: #08172d; z-index: 2; }
+  .custom-item-card { scroll-margin-top: 74px; }
+  .book-card { scroll-margin-top: 136px; }
+  .book-fixed-panel .compact-book-command { padding-block: 2px; }
+}
+
 @media (max-width: 480px), (max-height: 560px) {
-  /* Let the document scroll before any answer or control can be clipped. */
   .game-shell,
   .game-shell main,
   .game-shell .game-panel,
@@ -207,9 +394,7 @@ dialog.tutorial-modal::backdrop { background: rgb(2 10 24 / 76%); }
   }
 
   .game-shell .game-panel,
-  .game-shell .boss-arena {
-    flex: 1 0 auto;
-  }
+  .game-shell .boss-arena { flex: 1 0 auto; }
 
   .mini-game-shell .mini-game-command {
     grid-template-columns: 68px minmax(0, 1fr) auto;

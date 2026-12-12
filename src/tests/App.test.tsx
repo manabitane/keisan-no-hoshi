@@ -75,6 +75,31 @@ describe('app flow', () => {
     }
   })
 
+  it('finishes a 3-question session, retries a hint without changing progress and replays', async () => {
+    const user = await completeOnboarding()
+    await user.click(screen.getByRole('link', { name: /かけざんのほし/ }))
+    await user.click(await screen.findByRole('link', { name: /きょうの3もん/ }))
+    await user.click(await screen.findByRole('button', { name: 'ひんと' }))
+    await user.click(screen.getByRole('button', { name: 'ひんとをとじる' }))
+    for (const index of [0, 1, 2]) {
+      await waitFor(() => {
+        expect(document.querySelector('.question-header')).toHaveTextContent(`${index}/3`)
+        expect(document.querySelector('.choice-button')).toBeEnabled()
+      }, { timeout: 5000 })
+      await answerCurrentQuestion(user)
+    }
+    const retry = await screen.findByText(/ひんとを みた もんだいに/, {}, { timeout: 8000 })
+    const progress = () => JSON.parse(localStorage.getItem('kukucchi-save-v1')!)
+    const before = progress()
+    expect(before.progress.history[0]).toMatchObject({ totalQuestions: 3, correctCount: 3, hintCount: 1 })
+    await user.click(retry)
+    await answerCurrentQuestion(user)
+    expect(screen.getByText('ひんとなしで できたね！')).toBeInTheDocument()
+    expect(progress()).toEqual(before)
+    await user.click(screen.getByRole('link', { name: 'もう一回' }))
+    expect(await screen.findByText('0/3')).toBeInTheDocument()
+  })
+
   it('moves from onboarding to home and saves settings', async () => {
     const user = await completeOnboarding()
     expect(screen.getByRole('contentinfo')).toHaveTextContent(
@@ -111,8 +136,10 @@ describe('app flow', () => {
     const user = await completeOnboarding()
     await user.click(screen.getAllByRole('link', { name: 'せってい' })[0])
     await user.click(await screen.findByText('せんせい・ほごしゃ'))
+    expect(screen.queryByText('今日までの7日間')).not.toBeInTheDocument()
     await user.type(screen.getByLabelText('せんせいコード'), '9631')
     await user.click(screen.getByRole('button', { name: 'ひらく' }))
+    expect(screen.getByText('今日までの7日間')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'じっくり' }))
     const saved = JSON.parse(window.localStorage.getItem('kukucchi-save-v1')!)
     expect(saved.settings.practiceQuestionCount).toBe(5)

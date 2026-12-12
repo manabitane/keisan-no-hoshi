@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../../components/common/AppShell'
 import { MathQuestion } from '../../components/game/MathValue'
@@ -196,6 +196,7 @@ export function LearnPage() {
   const [questionIndex, setQuestionIndex] = useState(0)
   const [visualMode, setVisualMode] = useState<VisualMode>('groups')
   const [showReading, setShowReading] = useState(true)
+  const [showInputVisual, setShowInputVisual] = useState(false)
   const [question, setQuestion] = useState(() =>
     numericPlanet ? generateNumericQuestion(initialNumericArea) : initialLearnKind === 'addition'
       ? generateAdditionQuestion(initialAdditionAreaId)
@@ -215,6 +216,16 @@ export function LearnPage() {
   })
   const startedAtRef = useRef(Date.now())
   const autoAdvanceTimeoutRef = useRef<number | null>(null)
+  const panelRef = useRef<HTMLElement>(null)
+
+  useLayoutEffect(() => {
+    const panel = panelRef.current
+    if (!panel) return
+    const { top, bottom } = panel.getBoundingClientRect()
+    if (top < 0 || bottom > window.innerHeight) {
+      panel.scrollIntoView?.({ block: 'start', behavior: 'instant' })
+    }
+  }, [phase, questionIndex])
 
   useEffect(() => {
     return () => {
@@ -687,7 +698,8 @@ export function LearnPage() {
           </section>
 
           <section
-            className={`game-panel${learnKind === 'kuku' ? '' : ' arithmetic-practice-panel'}`}
+            ref={panelRef}
+            className={`game-panel${learnKind === 'kuku' ? '' : ' arithmetic-practice-panel'}${activeAnswerMode === 'input' ? ' input-practice' : ''}`}
             aria-labelledby="question-title"
           >
             <div className="question-header">
@@ -714,8 +726,18 @@ export function LearnPage() {
               ) : null}
               <MathQuestion question={question}/>
             </h2>
-            {learnKind === 'kuku' ? (
-              <>
+            {learnKind === 'kuku' && activeAnswerMode === 'input' ? (
+              <button
+                className="secondary-action visual-toggle"
+                type="button"
+                aria-expanded={showInputVisual}
+                onClick={() => setShowInputVisual(!showInputVisual)}
+              >
+                {showInputVisual ? 'ずを とじる' : 'ず・よみかたを みる'}
+              </button>
+            ) : null}
+            {learnKind === 'kuku' && (activeAnswerMode === 'choice' || showInputVisual) ? (
+              <div className="practice-visual">
                 <QuestionVisual
                   question={question}
                   mode={visualMode}
@@ -748,7 +770,7 @@ export function LearnPage() {
                     九九の読み方
                   </label>
                 </div>
-              </>
+              </div>
             ) : feedback !== 'idle' && question.explanation ? (
               <p className="quiet-text">{question.explanation}</p>
             ) : null}

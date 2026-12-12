@@ -21,7 +21,9 @@ import { useSaveData } from '../../hooks/useSaveData'
 import { PlayerCommandPanel, WeakFactsPanel } from '../home/HomePanels'
 import { planetExpeditions } from '../../data/planetExpeditions'
 import { expeditionProgress } from '../../game-engine/learning/expeditions'
-import { getPlanetLearningTarget } from '../../game-engine/learning/planetLearning'
+import { getPlanetLearningTarget, planetOperations } from '../../game-engine/learning/planetLearning'
+import { recentWins } from '../../game-engine/learning/learningRecap'
+import { formatFactLabel } from '../../game-engine/questions/factIds'
 import { isNumericPlanetId, numericAreasForPlanet } from '../../data/numericAreas'
 import { NumericBossSprite } from '../../components/collection/NumericMonsterSprite'
 import { planets } from '../../data/planets'
@@ -305,6 +307,7 @@ export function PlanetMenuPage() {
   const milestones = expeditionProgress(saveData, planet.id)
   const completedMilestones = milestones.filter((milestone) => milestone.completed).length
   const learningTarget = getPlanetLearningTarget(saveData, planet.id)
+  const wins = recentWins(saveData.progress.facts, planetOperations[planet.id])
 
   return (
     <AppShell title={planet.shortName} backTo="/home" className="planet-menu-shell">
@@ -328,6 +331,12 @@ export function PlanetMenuPage() {
 
       {planet.status === 'live' ? (
         <>
+          <Link className="short-practice" style={style} to={`/review?planet=${planet.id}&practice=three`}>
+            <strong>きょうの3もん</strong>
+            <span>すこしだけ やってみよう</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+
           <section className="mode-grid planet-mode-grid" aria-label={`${planet.name}のメニュー`}>
             {modes.map(modeCard)}
           </section>
@@ -358,6 +367,12 @@ export function PlanetMenuPage() {
                 </li>
               ))}
             </ol>
+            {wins.length > 0 && (
+              <div className="recent-wins">
+                <strong>まえに まちがえたけど、こんどは できた！</strong>
+                <ul>{wins.map(fact => <li key={fact.id}>{formatFactLabel(fact)}</li>)}</ul>
+              </div>
+            )}
             <div className="expedition-actions">
               <Link className="primary-action" to={learningTarget.href}>
                 つぎのいっぽ

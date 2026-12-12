@@ -7,6 +7,7 @@ import { LevelIconBadge } from '../../components/collection/LevelIconBadge'
 import { TreasureIcon } from '../../components/collection/TreasureIcon'
 import { DailyBudgetNoticeModal } from '../../components/common/DailyBudgetNoticeModal'
 import { StatPill } from '../../components/common/StatPill'
+import { HintRetry } from './HintRetry'
 import { allGekimuzuTitle } from '../../data/bosses'
 import { getLevelIconUnlocksBetween } from '../../data/levelIcons'
 import { getKeyTypeById } from '../../data/keys'
@@ -50,6 +51,9 @@ export function replayPath(mode: GameSessionSummary['mode']): string {
 function replayPathForSummary(summary: GameSessionSummary): string {
   const basePath = replayPath(summary.mode)
   const planet = summary.details?.planet
+  if (summary.mode === 'review' && summary.details?.questionCount === 3 && typeof planet === 'string') {
+    return `/review?planet=${planet}&practice=three`
+  }
   if (planet === 'decimal' || planet === 'fraction' || planet === 'add' || planet === 'subtract' || planet === 'divide') {
     const params = new URLSearchParams({ planet })
     const area = summary.details?.areaId
@@ -410,6 +414,8 @@ export function ResultPage() {
           </div>
         </section>
       ) : null}
+
+      <HintRetry key={summary.id} results={summary.results} facts={saveData.progress.facts} />
 
       <section className="weak-section" aria-labelledby="result-weak">
         <h2 id="result-weak">つぎに れんしゅうする しき</h2>
