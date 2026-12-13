@@ -13,6 +13,9 @@ import type { ShopItemKind } from '../../data/shopItems'
 import { addCollectionRecords } from '../../game-engine/collection/collectionRecords'
 import { dedicatedBuddySelectionId } from '../../game-engine/collection/buddies'
 import { useSaveData } from '../../hooks/useSaveData'
+import { BuddySprite } from '../../components/collection/BuddySprite'
+import { PetSprite } from '../../components/collection/AdventureSprite'
+import { useArtStyle } from '../../hooks/useArtStyle'
 
 type ShopKindFilterId = 'all' | ShopItemKind | 'companion'
 
@@ -44,6 +47,7 @@ function kindLabel(kind: string): string {
 }
 
 export function ShopPage() {
+  const { retro } = useArtStyle()
   const { saveData, updateSaveData } = useSaveData()
   const [activeKind, setActiveKind] = useState<ShopKindFilterId>('all')
   const coins = saveData.player?.coins ?? 0
@@ -173,7 +177,8 @@ export function ShopPage() {
           return (
             <article className={hiddenTier2 ? 'shop-card silhouette' : 'shop-card'} key={item.id}>
               <span className="shop-emoji" aria-hidden="true">
-                {hiddenTier2 ? '◆' : item.emoji}
+                {item.kind === 'buddy' ? <BuddySprite buddyId={item.id} locked={hiddenTier2} /> :
+                  hiddenTier2 ? '◆' : item.kind === 'pet' && !retro ? <PetSprite id={item.id} /> : item.emoji}
               </span>
               <div>
                 <h2>{hiddenTier2 ? '？？？' : item.name}</h2>

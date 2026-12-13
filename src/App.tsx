@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import { ArtStyleContext } from './hooks/useArtStyle'
 import { HashRouter } from 'react-router-dom'
 import { AppRoutes } from './app/AppRoutes'
 import { ScrollToTop } from './components/common/ScrollToTop'
@@ -8,6 +10,7 @@ import { SaveProtectionNotice } from './components/common/SaveProtectionNotice'
 import { RouteErrorBoundary } from './components/common/RouteErrorBoundary'
 
 export default function App() {
+  const [retro, setRetro] = useState(false)
   return (
     <HashRouter>
       <SaveDataProvider>
@@ -15,7 +18,9 @@ export default function App() {
           <ScrollToTop />
           <SpaceBackgroundEffects />
           <SaveProtectionNotice />
-          <RouteErrorBoundary><AppRoutes /></RouteErrorBoundary>
+          <ArtStyleContext.Provider value={{ retro, setRetro }}>
+            <RouteErrorBoundary><AppRoutes /></RouteErrorBoundary>
+          </ArtStyleContext.Provider>
         </DailyUsageProvider>
       </SaveDataProvider>
     </HashRouter>

@@ -1,6 +1,8 @@
 import { homeShipPreviewLayers, type HomeShipVisuals } from '../../data/shopItems'
 import { chooseEffectPerformanceMode, type EffectPerformanceMode } from '../../game-engine/effects/effectPerformance'
 import { useEffect, useState, type ReactNode } from 'react'
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { AdventureSprite, PetSprite } from '../collection/AdventureSprite'
 
 export type KukucchiShipVisuals = HomeShipVisuals & {
   ufo?: string
@@ -23,7 +25,7 @@ export function KukucchiCharacter({
   reduceMotion = false,
   label = 'くくっち',
 }: {
-  mood?: 'happy' | 'thinking' | 'cheer'
+  mood?: 'happy' | 'thinking' | 'cheer' | 'ready'
   level?: number
   visual?: KukucchiShipVisuals
   shipStage?: number
@@ -31,6 +33,7 @@ export function KukucchiCharacter({
   reduceMotion?: boolean
   label?: string
 }) {
+  const { retro } = useArtStyle()
   const [effectPerformanceMode, setEffectPerformanceMode] =
     useState<EffectPerformanceMode>('rich')
 
@@ -76,6 +79,7 @@ export function KukucchiCharacter({
 
   const rootClassName = classNames(
     'kukucchi',
+    !retro ? 'new-pilot' : undefined,
     `kukucchi-${mood}`,
     `effect-${reduceMotion ? 'static' : effectPerformanceMode}`,
     visualClass('wear', visual?.wear),
@@ -125,6 +129,7 @@ export function KukucchiCharacter({
         </div>
         <div className="ufo-cockpit" data-preview-layer="body">
           <div className="kukucchi-body">
+            {!retro && <AdventureSprite sheet="pilot" index={{ happy: 0, thinking: 1, cheer: 2, ready: 3 }[mood]} />}
             <span className="antenna antenna-left" />
             <span className="antenna antenna-right" />
             <span className="kukucchi-wear-layer" aria-hidden="true" />
@@ -141,7 +146,7 @@ export function KukucchiCharacter({
           data-preview-layer="buddy"
           aria-hidden="true"
         >
-          {buddyContent}
+          {buddyContent ?? (!retro && visual?.buddy && <PetSprite id={visual.buddy} />)}
         </span>
         <span className="kukucchi-effect-layer" data-preview-layer="effect" aria-hidden="true" />
       </div>

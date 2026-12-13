@@ -18,6 +18,9 @@ import {
   remainingQuestionsToUnlockBoss,
 } from '../../game-engine/bosses/bossEngine'
 import { useSaveData } from '../../hooks/useSaveData'
+import { AdventureSprite } from '../../components/collection/AdventureSprite'
+import { planetPortrait } from '../../components/game/AdventureStage'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import { PlayerCommandPanel, WeakFactsPanel } from '../home/HomePanels'
 import { planetExpeditions } from '../../data/planetExpeditions'
 import { expeditionProgress } from '../../game-engine/learning/expeditions'
@@ -287,6 +290,7 @@ function modeCard(mode: PlanetMode): ReactNode {
 export function PlanetMenuPage() {
   const { planetId } = useParams()
   const { saveData } = useSaveData()
+  const { retro } = useArtStyle()
   if (!isPlanetId(planetId)) {
     return <Navigate to="/home" replace />
   }
@@ -313,7 +317,7 @@ export function PlanetMenuPage() {
     <AppShell title={planet.shortName} backTo="/home" className="planet-menu-shell">
       <section className="planet-menu-hero" style={style} aria-labelledby="planet-menu-title">
         <span className="planet-orb planet-menu-orb" aria-hidden="true">
-          {planetSigns[planet.id].symbol}
+          {retro ? planetSigns[planet.id].symbol : <AdventureSprite sheet="friend" index={planetPortrait[planet.id]} />}
         </span>
         <div className="planet-menu-copy">
           <p className="welcome">{lowGradePlanet ? 'ほしのめにゅー' : 'ほしのメニュー'}</p>

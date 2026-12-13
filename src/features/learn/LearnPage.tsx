@@ -683,7 +683,7 @@ export function LearnPage() {
             </div>
 
             <aside className="character-window" aria-label="うちゅうぼうけん">
-              <KukucchiCharacter level={saveData.player?.level ?? 1} mood="cheer" />
+              <KukucchiCharacter level={saveData.player?.level ?? 1} mood={feedback === 'correct' ? 'cheer' : feedback === 'incorrect' ? 'thinking' : 'happy'} />
               <div className="character-window-copy">
                 <p className="welcome">くくっちごう、しゅっぱつ！</p>
                 <h2>

@@ -46,6 +46,8 @@ import { buildSessionSummary } from '../../game-engine/rewards/rewards'
 import { applyAnswerToScore } from '../../game-engine/scoring/score'
 import { useDailyUsage } from '../../hooks/useDailyUsage'
 import { useSaveData } from '../../hooks/useSaveData'
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Guardian } from '../../components/collection/AdventureSprite'
 import { playCorrectSound } from '../../services/audioService'
 import { applySessionResult } from '../../services/resultService'
 import type { AnswerResult, AnswerValue, Question, ScoreState } from '../../types/game'
@@ -145,6 +147,7 @@ function isEasyOperationGroup(group: BossDefinition['group']): boolean {
 }
 
 export function BossBattlePage({ group = 'basic' }: { group?: BossDefinition['group'] }) {
+  const { retro } = useArtStyle()
   const { bossId } = useParams()
   const { saveData, setSaveData } = useSaveData()
   const { rewardBudgetReached, shouldShowNotice } = useDailyUsage()
@@ -438,6 +441,8 @@ export function BossBattlePage({ group = 'basic' }: { group?: BossDefinition['gr
                 <DivisionBossSprite boss={activeBoss} compact className="boss-hud-sprite" />
               ) : activeBoss.numericAreaId ? (
                 <NumericBossSprite boss={activeBoss} compact className="boss-hud-sprite" />
+              ) : !retro ? (
+                <Guardian no={activeBoss.no} className="boss-hud-sprite" />
               ) : (
                 <span aria-hidden="true">{activeBoss.emoji}</span>
               )}
@@ -635,6 +640,8 @@ export function BossBattlePage({ group = 'basic' }: { group?: BossDefinition['gr
                 <DivisionBossSprite boss={boss} locked={!unlocked} className="boss-card-sprite" />
               ) : boss.numericAreaId ? (
                 <NumericBossSprite boss={boss} locked={!unlocked} className="boss-card-sprite" />
+              ) : !retro ? (
+                <Guardian no={boss.no} locked={!unlocked} className="boss-card-sprite" />
               ) : (
                 <span className="boss-emoji" aria-hidden="true">
                   {unlocked ? boss.emoji : '◆'}

@@ -546,7 +546,7 @@ export function SpeedPage() {
             </div>
 
             <aside className="mission-companion speed-companion" aria-label="うちゅうぼうけん">
-              <KukucchiCharacter level={saveData.player?.level ?? 1} mood="cheer" />
+              <KukucchiCharacter level={saveData.player?.level ?? 1} mood={feedback === 'correct' ? 'cheer' : feedback === 'incorrect' ? 'thinking' : 'ready'} />
               <div>
                 <p className="welcome">たいむわーぷちゅう</p>
                 <h2>{durationSeconds}びょうちゃれんじ</h2>

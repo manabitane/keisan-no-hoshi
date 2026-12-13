@@ -9,8 +9,12 @@ import { useSaveData } from '../../hooks/useSaveData'
 import { HomePlayerStrip } from './HomePanels'
 import { PwaHomePanel } from '../../pwa/PwaPanel'
 import { WeeklyMissions } from '../growth/WeeklyMissions'
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { AdventureSprite } from '../../components/collection/AdventureSprite'
+import { planetPortrait } from '../../components/game/AdventureStage'
 
 export function HomePage() {
+  const { retro } = useArtStyle()
   const { saveData, updateSaveData } = useSaveData()
   const [tutorialOpen, setTutorialOpen] = useState(!saveData.tutorial.homeSeen)
 
@@ -37,6 +41,7 @@ export function HomePage() {
     >
       <section className="home-star-select" aria-labelledby="home-star-title">
         <div className="home-star-heading">
+          {!retro && <img src={`${import.meta.env.BASE_URL}art/voyager.webp`} alt="" className="home-voyager" />}
           <p className="welcome">けいさんのほし</p>
           <h2 id="home-star-title">ほしをえらぶ</h2>
           <p className="title-line">きょうは どの けいさんに する？</p>
@@ -53,7 +58,7 @@ export function HomePage() {
             const content = (
               <>
                 <span className="planet-orb home-planet-orb" aria-hidden="true">
-                  {planetSigns[planet.id].symbol}
+                  {retro ? planetSigns[planet.id].symbol : <AdventureSprite sheet="friend" index={planetPortrait[planet.id]} />}
                 </span>
                 <span className="planet-copy">
                   <strong>{planet.name}</strong>

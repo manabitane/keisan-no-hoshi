@@ -1,5 +1,8 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Guardian } from './AdventureSprite'
 import { memo } from 'react'
 import {
+  advancedBossDisplayNames,
   buildAdvancedBossSprite,
   type AdvancedBossVariant,
 } from '../../game-engine/collection/advancedPixelSprites'
@@ -19,6 +22,11 @@ export const AdvancedBossSprite = memo(function AdvancedBossSprite({
   compact?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Guardian no={{ square: 10, pi: 11, mixed: 12 }[variant]} locked={locked}
+      label={locked ? '未解放の高学年ボス' : advancedBossDisplayNames[variant]}
+      className={classNames('advanced-boss-sprite', compact && 'compact', className)} />
+  }
   const sprite = buildAdvancedBossSprite(variant)
   const cellColor = (color: string) => (locked ? '#31415e' : color)
   return (

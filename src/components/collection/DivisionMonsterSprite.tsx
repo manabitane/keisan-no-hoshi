@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Spirit } from './AdventureSprite'
 import { memo } from 'react'
 import type { DivisionMonsterDefinition } from '../../data/divisionMonsters'
 
@@ -72,6 +74,11 @@ export const DivisionMonsterSprite = memo(function DivisionMonsterSprite({
   locked?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Spirit family="divide" area={monster.areaNo} variant={monster.variant}
+      locked={locked} label={locked ? 'みかくとくのわりざんモンスター' : monster.name}
+      className={classNames('monster-pixel-sprite division-monster-sprite', className)} />
+  }
   const colors = locked
     ? {
         base: '#31415e',

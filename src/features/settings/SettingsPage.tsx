@@ -30,6 +30,7 @@ import {
   type NameChangeTarget,
 } from '../../game-engine/settings/nameCooldown'
 import { useSaveData } from '../../hooks/useSaveData'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import { SAVE_DATA_VERSION } from '../../storage/saveData'
 import { validateShipName } from '../../utils/bannedWords'
 import { titleLabel } from '../../game-engine/rewards/titles'
@@ -44,6 +45,7 @@ import { FamilyRecap } from './FamilyRecap'
 const teacherSettingsCode = '9631'
 
 export function SettingsPage() {
+  const { retro, setRetro } = useArtStyle()
   const { saveData, updateSaveData, resetSaveData } = useSaveData()
   const [tutorialOpen, setTutorialOpen] = useState(false)
   const [nameCooldown, setNameCooldown] = useState(readNameCooldownState)
@@ -365,6 +367,10 @@ export function SettingsPage() {
             onChange={() => updateSetting('reduceMotion')}
           />
           アニメーション軽減
+        </label>
+        <label className="switch-row">
+          <input type="checkbox" checked={retro} onChange={event => setRetro(event.target.checked)} />
+          まえのキャラ・ドットえ（いまだけ）
         </label>
       </section>
 

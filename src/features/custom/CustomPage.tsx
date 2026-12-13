@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react'
 import { AppShell } from '../../components/common/AppShell'
 import { BuddySprite } from '../../components/collection/BuddySprite'
+import { PetSprite } from '../../components/collection/AdventureSprite'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import { AdditionMonsterSprite } from '../../components/collection/AdditionMonsterSprite'
 import { LevelIconBadge } from '../../components/collection/LevelIconBadge'
 import { MonsterSprite } from '../../components/collection/MonsterSprite'
@@ -65,6 +67,7 @@ function renderBuddy(selectionId: string | null, className = 'custom-preview-bud
 }
 
 function EntryIcon({ entry }: { entry: CustomInventoryEntry }) {
+  const { retro } = useArtStyle()
   const locked = !entry.owned
   if (entry.numericMonster) return <NumericMonsterSprite monster={entry.numericMonster} locked={locked} className="custom-item-sprite"/>
   if (entry.kind === 'ufo') {
@@ -115,7 +118,8 @@ function EntryIcon({ entry }: { entry: CustomInventoryEntry }) {
   }
   return (
     <span className={locked ? 'custom-item-emoji locked' : 'custom-item-emoji'} aria-hidden="true">
-      {locked ? '◆' : (entry.item?.emoji ?? '◇')}
+      {locked ? '◆' : !retro && entry.item?.kind === 'pet' ?
+        <PetSprite id={entry.item.id} /> : (entry.item?.emoji ?? '◇')}
     </span>
   )
 }

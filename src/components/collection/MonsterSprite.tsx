@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Spirit } from './AdventureSprite'
 import { memo } from 'react'
 import { buildMonsterSprite } from '../../game-engine/collection/pixelSprites'
 
@@ -8,14 +10,21 @@ function classNames(...values: Array<string | undefined | false>): string {
 export const MonsterSprite = memo(function MonsterSprite({
   left,
   right,
+  friendly = true,
   locked = false,
   className,
 }: {
   left: number
   right: number
+  friendly?: boolean
   locked?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Spirit family="multiply" area={left} variant={right} friendly={friendly}
+      locked={locked} label={locked ? '未入手モンスター' : `${left}かける${right}モンスター`}
+      className={classNames('monster-pixel-sprite', className)} />
+  }
   const sprite = buildMonsterSprite(left, right)
   const colors = locked
     ? {

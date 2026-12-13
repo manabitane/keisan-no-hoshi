@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Spirit } from './AdventureSprite'
 import { memo } from 'react'
 import type { AdditionMonsterDefinition } from '../../data/additionMonsters'
 
@@ -100,6 +102,11 @@ export const AdditionMonsterSprite = memo(function AdditionMonsterSprite({
   locked?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Spirit family="add" area={monster.areaNo} variant={monster.variant}
+      locked={locked} label={locked ? 'みかくとくたしざんもんすたー' : monster.name}
+      className={classNames('monster-pixel-sprite addition-monster-sprite', className)} />
+  }
   const colors = locked
     ? {
         base: '#31415e',

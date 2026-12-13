@@ -21,6 +21,7 @@ import {
 import { formatFactLabel } from '../../game-engine/questions/factIds'
 import { useDailyUsage } from '../../hooks/useDailyUsage'
 import { useSaveData } from '../../hooks/useSaveData'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import type { GameSessionSummary } from '../../types/game'
 
 export function replayPath(mode: GameSessionSummary['mode']): string {
@@ -223,6 +224,7 @@ function ModeResultDetails({ summary }: { summary: GameSessionSummary }) {
 
 export function ResultPage() {
   const location = useLocation()
+  const { retro } = useArtStyle()
   const { saveData } = useSaveData()
   const { budgetMinutes, shouldShowNotice } = useDailyUsage()
   const summary = (location.state as { summary?: GameSessionSummary } | null)?.summary
@@ -317,6 +319,7 @@ export function ResultPage() {
   return (
     <AppShell title="けっか">
       <section className="result-hero">
+        {!retro && <img className="voyager-result" src={`${import.meta.env.BASE_URL}art/voyager.webp`} alt="" />}
         <p className="welcome">{summary.totalQuestions ? 'よくできました' : 'まだ こたえていないよ'}</p>
         <h2>
           {summary.correctCount}/{summary.totalQuestions} もん

@@ -1,3 +1,6 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { AdventureSprite } from './AdventureSprite'
+import { getBuddyById } from '../../data/buddies'
 import { memo } from 'react'
 import { buildBuddySprite } from '../../game-engine/collection/buddySprites'
 
@@ -14,6 +17,13 @@ export const BuddySprite = memo(function BuddySprite({
   locked?: boolean
   className?: string
 }) {
+  const { retro } = useArtStyle()
+  const buddy = getBuddyById(buddyId)
+  if (!retro && buddy) {
+    return <AdventureSprite sheet="crew" index={buddy.no - 1}
+      locked={locked} label={locked ? '未入手なかま' : buddy.name}
+      className={classNames('buddy-pixel-sprite', className)} />
+  }
   const sprite = buildBuddySprite(buddyId)
   const colors = locked
     ? {

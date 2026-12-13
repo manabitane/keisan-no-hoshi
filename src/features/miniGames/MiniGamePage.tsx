@@ -5,6 +5,8 @@ import { MathQuestion } from '../../components/game/MathValue'
 import { KukucchiCharacter } from '../../components/character/KukucchiCharacter'
 import { KeyIcon } from '../../components/collection/KeyIcon'
 import { MonsterSprite } from '../../components/collection/MonsterSprite'
+import { AdventureStage } from '../../components/game/AdventureStage'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import { TreasureIcon } from '../../components/collection/TreasureIcon'
 import { UfoBadge } from '../../components/collection/UfoBadge'
 import { AnswerControls } from '../../components/game/AnswerControls'
@@ -182,6 +184,7 @@ function monsterFactFromQuestion(question: Question): {
 }
 
 export function MiniGamePage({ variant }: { variant: MiniGameVariant }) {
+  const { retro } = useArtStyle()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const { saveData, setSaveData } = useSaveData()
@@ -858,16 +861,19 @@ export function MiniGamePage({ variant }: { variant: MiniGameVariant }) {
         className={`mission-companion mini-game-command mini-game-command-${variant}`}
         aria-label={config.title}
       >
-        {variant === 'battle' && battleMonsterFact ? (
+        {variant === 'battle' && !retro ? (
+          <AdventureStage planet={questionPlanet} feedback={feedback} fact={battleMonsterFact} />
+        ) : variant === 'battle' && battleMonsterFact ? (
           <MonsterSprite
             left={battleMonsterFact.left}
             right={battleMonsterFact.right}
+            friendly={feedback === 'correct'}
             className="mini-battle-monster"
           />
         ) : variant === 'rocket' && equippedUfo ? (
           <UfoBadge ufo={equippedUfo} compact className="mini-equipped-ufo" />
         ) : (
-          <KukucchiCharacter level={saveData.player?.level ?? 1} mood="cheer" />
+          <KukucchiCharacter level={saveData.player?.level ?? 1} mood={feedback === 'correct' ? 'cheer' : feedback === 'incorrect' ? 'thinking' : 'ready'} />
         )}
         <div>
           <p className="welcome">{config.eyebrow}</p>

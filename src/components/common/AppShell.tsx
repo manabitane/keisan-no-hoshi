@@ -1,6 +1,8 @@
 import { Link, useLocation } from 'react-router-dom'
 import type { ReactNode } from 'react'
 import { useDailyUsage } from '../../hooks/useDailyUsage'
+import { APP_ICONS } from '../../pwa/config'
+import { useArtStyle } from '../../hooks/useArtStyle'
 
 export function AppShell({
   children,
@@ -18,11 +20,12 @@ export function AppShell({
   onBack?: () => void
 }) {
   const location = useLocation()
+  const { retro } = useArtStyle()
   const { rewardBudgetReached } = useDailyUsage()
   const showBack = location.pathname !== '/home'
 
   return (
-    <div className={['app-shell', className].filter(Boolean).join(' ')}>
+    <div className={['app-shell', retro ? 'retro-art' : 'adventure', className].filter(Boolean).join(' ')}>
       <header className="top-bar">
         {showBack && onBack ? (
           <button className="icon-button" type="button" onClick={onBack} aria-label="もどる">
@@ -33,7 +36,7 @@ export function AppShell({
             ←
           </Link>
         ) : (
-          <img className="voyage-brand-icon" src={`${import.meta.env.BASE_URL}icons/keisan-no-hoshi-v2.svg`} width="42" height="42" alt="" />
+          <img className="voyage-brand-icon" src={`${import.meta.env.BASE_URL}${APP_ICONS.small}`} width="42" height="42" alt="" />
         )}
         <div className="top-bar-title">
           <h1>{title}</h1>

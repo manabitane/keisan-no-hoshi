@@ -3,6 +3,8 @@ import { useNavigate, useSearchParams } from 'react-router-dom'
 import { AppShell } from '../../components/common/AppShell'
 import { MathQuestion } from '../../components/game/MathValue'
 import { MonsterSprite } from '../../components/collection/MonsterSprite'
+import { AdventureStage } from '../../components/game/AdventureStage'
+import { useArtStyle } from '../../hooks/useArtStyle'
 import { AnswerControls } from '../../components/game/AnswerControls'
 import { GameFeedback } from '../../components/game/GameFeedback'
 import { isCorrectAnswer } from '../../game-engine/questions/answer'
@@ -28,6 +30,7 @@ import { planetOperations } from '../../game-engine/learning/planetLearning'
 import type { PlanetId } from '../../data/planets'
 
 export function ReviewPage() {
+  const { retro } = useArtStyle()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const requestedPlanet = searchParams.get('planet')
@@ -184,6 +187,7 @@ export function ReviewPage() {
                     <MonsterSprite
                       left={fact.left}
                       right={fact.right}
+                      friendly={!showOvercomeProgress}
                       className="monster-chip-sprite"
                     />
                   ) : (
@@ -217,6 +221,7 @@ export function ReviewPage() {
         </section>
       ) : (
         <section className="game-panel" aria-labelledby="review-question">
+          {!retro && <AdventureStage planet={planet} feedback={feedback} thinking={hintUsed} />}
           <div className="question-header">
             <span>
               {results.length}/{reviewGoal}

@@ -1,4 +1,6 @@
 import { memo } from 'react'
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Guardian, Spirit } from './AdventureSprite'
 import { numericPalette, type NumericMonsterDefinition } from '../../data/numericRewards'
 import type { BossDefinition } from '../../data/bosses'
 
@@ -8,11 +10,17 @@ export const NumericMonsterSprite = memo(function NumericMonsterSprite({
   className = '',
   boss = false,
 }: {
-  monster: Pick<NumericMonsterDefinition, 'name' | 'variant' | 'origin'>
+  monster: Pick<NumericMonsterDefinition, 'name' | 'variant' | 'origin' | 'no'>
   locked?: boolean
   className?: string
   boss?: boolean
 }) {
+  if (!useArtStyle().retro && !boss) {
+    const area = Math.ceil(monster.no / 3) - (monster.origin === 'fraction' ? 6 : 0)
+    return <Spirit family={monster.origin} area={area} variant={monster.variant}
+      locked={locked} label={locked ? '未取得のなかま' : monster.name}
+      className={`monster-pixel-sprite numeric-monster-sprite ${className}`} />
+  }
   const colors = locked
     ? {
         base: '#536174',
@@ -93,9 +101,14 @@ export function NumericBossSprite({
   className?: string
   compact?: boolean
 }) {
+  if (!useArtStyle().retro) {
+    return <Guardian no={boss.no} locked={locked} label={locked ? '未解放のボス' : boss.label}
+      className={`numeric-boss-sprite ${compact ? 'compact' : ''} ${className}`} />
+  }
   return (
     <NumericMonsterSprite
       monster={{
+        no: boss.no,
         name: boss.label,
         variant: ((boss.no - 28) % 3) + 1,
         origin: boss.group === 'fraction' ? 'fraction' : 'decimal',

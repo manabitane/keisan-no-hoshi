@@ -78,7 +78,7 @@ const createConfig = (base: string): ViteUserConfig => ({
         // Precache activation removes obsolete entries in our cache, not other apps' caches.
         cleanupOutdatedCaches: false,
         importScripts: ['pwa-coordination.js'],
-        globPatterns: ['index.html', 'assets/*.js', 'assets/*.css'],
+        globPatterns: ['index.html', 'assets/*.js', 'assets/*.css', 'art/*.webp'],
         navigateFallback: 'index.html',
         navigateFallbackAllowlist: [new RegExp(`^${base}`)],
         navigateFallbackDenylist: [new RegExp(`^${base}(?:assets|icons)/`)],
@@ -118,6 +118,7 @@ const createConfig = (base: string): ViteUserConfig => ({
               'index.html',
               'assets/*.js',
               'assets/*.css',
+              'art/*.webp',
               'icons.svg',
               APP_ICONS.favicon,
               'icons/*.png',

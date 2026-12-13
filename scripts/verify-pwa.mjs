@@ -288,8 +288,8 @@ try {
   const appleIcon = await page
     .locator('link[rel="apple-touch-icon"]')
     .getAttribute('href')
-  assert.equal(favicon, '/math-planet/icons/keisan-no-hoshi-v2.svg')
-  assert.equal(appleIcon, '/math-planet/icons/keisan-no-hoshi-apple-180-v2.png')
+  assert.equal(favicon, '/math-planet/icons/keisan-no-hoshi-v3.svg')
+  assert.equal(appleIcon, '/math-planet/icons/keisan-no-hoshi-apple-180-v3.png')
   assert.equal(
     (await context.request.get(new URL(favicon, base).href)).status(),
     200,
@@ -301,12 +301,12 @@ try {
   assert.equal(manifest.display, 'standalone')
   for (const icon of [
     ...manifest.icons,
-    { src: 'icons/keisan-no-hoshi-apple-180-v2.png', sizes: '180x180' },
+    { src: 'icons/keisan-no-hoshi-apple-180-v3.png', sizes: '180x180' },
   ]) {
     const response = await context.request.get(new URL(icon.src, base).href)
     assert.ok(
       icon.src.startsWith('icons/keisan-no-hoshi-') &&
-        icon.src.endsWith('-v2.png'),
+        icon.src.endsWith('-v3.png'),
     )
     assert.equal(response.status(), 200)
     const bytes = await response.body()

@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Guardian } from './AdventureSprite'
 import type { BossDefinition } from '../../data/bosses'
 
 function classNames(...values: Array<string | undefined | false>): string {
@@ -56,6 +58,10 @@ export function DivisionBossSprite({
   compact?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Guardian no={boss.no} locked={locked} label={locked ? 'みかいほうのボス' : boss.label}
+      className={classNames('addition-boss-sprite division-boss-sprite', compact && 'compact', className)} />
+  }
   const colors = bossColors(boss, locked)
   const motif = locked ? '?' : boss.no - 24
   return (

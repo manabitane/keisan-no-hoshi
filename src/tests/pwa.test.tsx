@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import appHtml from '../../index.html?raw'
-import appIcon from '../../public/icons/keisan-no-hoshi-v2.svg?raw'
+import appIcon from '../../public/icons/keisan-no-hoshi-v3.svg?raw'
 import compatibilityIcon from '../../public/favicon.svg?raw'
 import { appLaunchUrl, APP_BASE, APP_ICONS, APP_NAME } from '../pwa/config'
 import {
@@ -64,7 +64,7 @@ describe('PWA capabilities and update gates', () => {
       html.querySelector('link[rel="apple-touch-icon"]')?.getAttribute('href'),
     ).toBe(`%BASE_URL%${APP_ICONS.apple}`)
     for (const file of Object.values(APP_ICONS)) {
-      expect(file).toMatch(/^icons\/keisan-no-hoshi-.*v2\.(?:svg|png)$/)
+      expect(file).toMatch(/^icons\/keisan-no-hoshi-.*v3\.(?:svg|png)$/)
     }
     expect(compatibilityIcon).toBe(appIcon)
     expect(

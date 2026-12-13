@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Spirit } from './AdventureSprite'
 import { memo } from 'react'
 import type { SubtractionMonsterDefinition } from '../../data/subtractionMonsters'
 
@@ -100,6 +102,11 @@ export const SubtractionMonsterSprite = memo(function SubtractionMonsterSprite({
   locked?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Spirit family="subtract" area={monster.areaNo} variant={monster.variant}
+      locked={locked} label={locked ? 'みかくとくひきざんもんすたー' : monster.name}
+      className={classNames('monster-pixel-sprite subtraction-monster-sprite', className)} />
+  }
   const colors = locked
     ? {
         base: '#31415e',

@@ -1,3 +1,5 @@
+import { useArtStyle } from '../../hooks/useArtStyle'
+import { Spirit } from './AdventureSprite'
 import { memo } from 'react'
 import type { AdvancedMonsterDefinition } from '../../data/advancedMonsters'
 import { buildAdvancedMonsterSprite } from '../../game-engine/collection/advancedPixelSprites'
@@ -15,6 +17,11 @@ export const AdvancedMonsterSprite = memo(function AdvancedMonsterSprite({
   locked?: boolean
   className?: string
 }) {
+  if (!useArtStyle().retro) {
+    return <Spirit family={monster.category} area={monster.no} variant={1}
+      locked={locked} label={locked ? '未入手の高学年なかま' : monster.name}
+      className={classNames('advanced-monster-sprite', className)} />
+  }
   const sprite = buildAdvancedMonsterSprite(monster)
   const cellColor = (color: string) => (locked ? '#31415e' : color)
   return (
