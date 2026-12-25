@@ -131,20 +131,31 @@ function generateNumberChoices(
   rng: RandomSource,
   min: number,
   max: number,
+  { scale = 1, isDistractor }: {
+    scale?: 1 | 100
+    isDistractor?: (value: number) => boolean
+  } = {},
 ): number[] {
   const candidates = new Set<number>([correctAnswer])
-  for (const value of shuffle(nearValues, rng)) {
-    const normalized = Number(value.toFixed(2))
-    if (normalized >= min && normalized <= max && normalized !== correctAnswer) {
-      candidates.add(normalized)
-    }
-    if (candidates.size === 4) {
-      break
+  function add(value: number) {
+    if (value >= min && value <= max && (!isDistractor || isDistractor(value))) {
+      candidates.add(value)
     }
   }
+  for (const value of shuffle(nearValues, rng)) {
+    add(Math.round(value * scale) / scale)
+    if (candidates.size === 4) break
+  }
 
-  while (candidates.size < 4) {
-    candidates.add(Number((min + rng() * (max - min)).toFixed(2)))
+  // Search the same grid even when a fixed RNG repeatedly picks a duplicate.
+  if (candidates.size < 4) {
+    const first = Math.round(min * scale)
+    const count = Math.round(max * scale) - first + 1
+    const start = Math.floor(rng() * count)
+    for (let i = 0; i < count && candidates.size < 4; i++) {
+      add((first + ((start + i) % count)) / scale)
+    }
+    if (candidates.size < 4) throw new Error('Insufficient distinct choices')
   }
 
   return shuffle([...candidates], rng)
@@ -388,6 +399,7 @@ export function generatePiQuestion(rng: RandomSource = Math.random): Question {
     rng,
     3.14,
     314,
+    { scale: 100 },
   )
   return {
     id: `pi-${value}`,
@@ -485,7 +497,9 @@ export function generateDevelopmentQuestion(rng: RandomSource = Math.random): Qu
       category: kind,
       prompt: `${base}の約数はどれ？`,
       answer,
-      choices: generateNumberChoices(answer, [answer + 1, answer + 2, base - 1, base + 1], rng, 1, base + 8),
+      choices: generateNumberChoices(answer, [answer + 1, answer + 2, base - 1, base + 1], rng, 1, base + 8, {
+        isDistractor: (value) => base % value !== 0,
+      }),
       explanation: `${base}は${answer}で割り切れます`,
       difficulty: 8,
       metadata: { base },
@@ -500,7 +514,9 @@ export function generateDevelopmentQuestion(rng: RandomSource = Math.random): Qu
       category: kind,
       prompt: `${base}の倍数はどれ？`,
       answer,
-      choices: generateNumberChoices(answer, [answer + 1, answer - 1, answer + base + 1, answer - base + 1], rng, 2, 100),
+      choices: generateNumberChoices(answer, [answer + 1, answer - 1, answer + base + 1, answer - base + 1], rng, 2, 100, {
+        isDistractor: (value) => value % base !== 0,
+      }),
       explanation: `${answer}は${base}で割り切れます`,
       difficulty: 7,
       metadata: { base },
@@ -510,15 +526,15 @@ export function generateDevelopmentQuestion(rng: RandomSource = Math.random): Qu
   if (kind === 'prime') {
     const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31]
     const answer = pick(primes, rng)
-    const compositeChoices = [answer + 1, answer + 3, answer * 2, answer * 3].filter(
-      (value) => !isPrime(value),
-    )
+    const primeCandidates = [answer + 1, answer + 3, answer * 2, answer * 3]
     return {
       id: `prime-${answer}`,
       category: kind,
       prompt: '素数はどれ？',
       answer,
-      choices: generateNumberChoices(answer, compositeChoices, rng, 2, 40),
+      choices: generateNumberChoices(answer, primeCandidates, rng, 2, 40, {
+        isDistractor: (value) => !isPrime(value),
+      }),
       explanation: `${answer}は1と自分自身でしか割り切れません`,
       difficulty: 8,
       metadata: { prime: true },
@@ -526,7 +542,7 @@ export function generateDevelopmentQuestion(rng: RandomSource = Math.random): Qu
   }
 
   const left = pick([12, 18, 24, 28, 36, 42], rng)
-  const right = pick([8, 12, 15, 18, 24, 30], rng)
+  const right = pick([8, 12, 15, 18, 24, 30].filter((value) => value !== left), rng)
   const answer = kind === 'gcd' ? gcd(left, right) : lcm(left, right)
   return {
     id: `${kind}-${left}-${right}`,
