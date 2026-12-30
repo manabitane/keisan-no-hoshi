@@ -95,14 +95,17 @@ try {
   assert.ok(await xp() > before)
   console.log('PASS empty and late sessions earn no EXP; an on-time correct answer earns EXP')
 
-  let missingArt = false
-  await p.route('**/observatory*.webp', route => {
-    missingArt = true
-    return route.abort()
-  })
   await p.goto(base+'#/home')
-  await p.reload({waitUntil:'networkidle'})
-  assert.ok(missingArt, 'Exercise the missing illustration fallback')
+  await p.locator('.home-voyager').waitFor()
+  // In the current artwork mode the hero uses a CSS background and an image.
+  // Require both requests to fail so a stale URL cannot silently skip this test.
+  const heroAssets = ['horizon.webp', 'voyager.webp'].map(file => new URL('art/' + file, base).href)
+  for (const url of heroAssets) await p.route(url, route => route.abort())
+  await Promise.all([
+    ...heroAssets.map(url => p.waitForEvent('requestfailed', req => req.url() === url)),
+    p.reload(),
+  ])
+  assert.equal(await p.locator('.home-planet-card.live').count(), 6)
   const addition = p.getByRole('link',{name:/たしざんのほし/})
   await addition.click()
   await p.locator('.planet-mode-card').filter({hasText:'おぼえる'}).first().click()
