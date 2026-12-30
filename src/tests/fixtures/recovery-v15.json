@@ -1,0 +1,181 @@
+{
+  "version": 15,
+  "player": {
+    "nickname": "みらい",
+    "icon": "たまご",
+    "shipName": "くくっち",
+    "characterName": "くくっち",
+    "learningLevel": "first",
+    "level": 1,
+    "exp": 0,
+    "coins": 137,
+    "titles": [
+      "rule:first-step"
+    ],
+    "currentTitle": "rule:first-step",
+    "createdAt": "2026-12-18T01:00:00.000Z",
+    "lastPlayedAt": "2026-12-19T02:00:00.000Z"
+  },
+  "settings": {
+    "soundEnabled": false,
+    "speechEnabled": true,
+    "reduceMotion": false,
+    "dailyBudgetMinutes": 10,
+    "schoolMode2Enabled": true,
+    "practiceQuestionCount": 9,
+    "practiceAnswerMode": "choice"
+  },
+  "progress": {
+    "facts": {
+      "1x2": {
+        "id": "1x2",
+        "operation": "multiplication",
+        "left": 1,
+        "right": 2,
+        "correctCount": 3,
+        "incorrectCount": 1,
+        "consecutiveCorrect": 3,
+        "averageResponseTimeMs": 12500,
+        "bestResponseTimeMs": 12500,
+        "lastAnsweredAt": "2026-12-19T01:03:00.000Z",
+        "nextReviewAt": "2026-12-22T01:03:00.000Z",
+        "masteryLevel": 3,
+        "firstIncorrectAt": "2026-12-18T01:00:00.000Z",
+        "overcomeAt": "2026-12-19T01:03:00.000Z",
+        "recentResults": [
+          {
+            "questionId": "1x2",
+            "prompt": "1 × 2",
+            "expectedAnswer": 2,
+            "givenAnswer": 2,
+            "correct": true,
+            "responseTimeMs": 12500,
+            "answeredAt": "2026-12-19T01:03:00.000Z"
+          },
+          {
+            "questionId": "1x2",
+            "prompt": "1 × 2",
+            "expectedAnswer": 2,
+            "givenAnswer": 2,
+            "correct": true,
+            "responseTimeMs": 12500,
+            "answeredAt": "2026-12-18T01:02:00.000Z"
+          },
+          {
+            "questionId": "1x2",
+            "prompt": "1 × 2",
+            "expectedAnswer": 2,
+            "givenAnswer": 2,
+            "correct": true,
+            "responseTimeMs": 12500,
+            "answeredAt": "2026-12-18T01:01:00.000Z"
+          },
+          {
+            "questionId": "1x2",
+            "prompt": "1 × 2",
+            "expectedAnswer": 2,
+            "givenAnswer": 3,
+            "correct": false,
+            "responseTimeMs": 12500,
+            "answeredAt": "2026-12-18T01:00:00.000Z"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "id": "day2",
+        "mode": "review",
+        "planet": "multiply",
+        "correctCount": 1,
+        "totalQuestions": 1,
+        "averageResponseTimeMs": 12500,
+        "score": 100,
+        "playedAt": "2026-12-19T01:03:00.000Z"
+      },
+      {
+        "id": "day1",
+        "mode": "learn",
+        "planet": "multiply",
+        "correctCount": 2,
+        "totalQuestions": 3,
+        "averageResponseTimeMs": 12500,
+        "score": 200,
+        "playedAt": "2026-12-18T01:02:00.000Z"
+      }
+    ],
+    "bests": {},
+    "missions": [],
+    "missionDate": null,
+    "monsterBook": [
+      "1x2"
+    ],
+    "categoryCorrect": {},
+    "bossProgress": {},
+    "bossItems": [],
+    "ownedUfos": [],
+    "equippedUfoId": null,
+    "ownedItems": [
+      "basic-room"
+    ],
+    "equippedItems": [
+      "basic-room"
+    ],
+    "equippedBuddyId": "monster:1x2",
+    "speedSettings": {
+      "selectedStages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "durationSeconds": 30
+    },
+    "rocketBestDistance": 0,
+    "rocketBadges": [],
+    "collectionRecords": [
+      {
+        "id": "title:rule:first-step",
+        "acquiredAt": "2026-12-18T01:00:00.000Z",
+        "method": "初回設定"
+      },
+      {
+        "id": "monster:1x2",
+        "acquiredAt": "2026-12-19T01:03:00.000Z",
+        "method": "にがてふくしゅう"
+      }
+    ],
+    "ownedTreasureItems": [],
+    "treasureKeys": {
+      "bronze": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "gold": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "diamond": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "rainbow": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "star": {
+        "count": 0,
+        "firstAcquiredAt": null
+      }
+    }
+  },
+  "tutorial": {
+    "homeSeen": true,
+    "modeTipsSeen": []
+  }
+}

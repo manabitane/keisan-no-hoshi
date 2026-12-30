@@ -11,6 +11,13 @@ export function addDays(date: Date, days: number): string {
   return copy.toISOString()
 }
 
+// A review must happen after the first miss and on a later calendar day.
+export function isLaterLocalDay(earlier: string, later: string): boolean {
+  const first = new Date(earlier)
+  const next = new Date(later)
+  return next.getTime() > first.getTime() && getLocalDateKey(next) > getLocalDateKey(first)
+}
+
 export function isDifferentLocalDay(
   leftIso: string | null,
   rightIso: string,

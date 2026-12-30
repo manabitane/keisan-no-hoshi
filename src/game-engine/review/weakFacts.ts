@@ -1,4 +1,5 @@
 import type { ArithmeticOperation, MultiplicationFactProgress } from '../../types/game'
+import { isLaterLocalDay } from '../../utils/date'
 import { factOperationOf, parseFactId } from '../questions/factIds'
 
 export type MonsterOvercomeProgress = {
@@ -31,8 +32,12 @@ function firstWrongDate(fact: MultiplicationFactProgress): string | null {
   return wrongs.at(-1)?.answeredAt ?? null
 }
 
-function isDifferentDay(left: string, right: string): boolean {
-  return new Date(left).toDateString() !== new Date(right).toDateString()
+function hasLaterCorrect(fact: MultiplicationFactProgress): boolean {
+  const registeredAt = firstWrongDate(fact)
+  if (!registeredAt) return false
+  return fact.recentResults.some(
+    (result) => result.correct && isLaterLocalDay(registeredAt, result.answeredAt),
+  )
 }
 
 export function isMonsterOvercome(fact: MultiplicationFactProgress): boolean {
@@ -42,13 +47,7 @@ export function isMonsterOvercome(fact: MultiplicationFactProgress): boolean {
   if (fact.incorrectCount <= 0 || fact.correctCount < 3) {
     return false
   }
-  const registeredAt = firstWrongDate(fact)
-  if (!registeredAt) {
-    return false
-  }
-  return fact.recentResults.some(
-    (result) => result.correct && isDifferentDay(registeredAt, result.answeredAt),
-  )
+  return hasLaterCorrect(fact)
 }
 
 export function getMonsterOvercomeProgress(
@@ -62,14 +61,8 @@ export function getMonsterOvercomeProgress(
     }
   }
 
-  const registeredAt = firstWrongDate(fact)
   const remainingCorrect = Math.max(0, 3 - fact.correctCount)
-  const hasDifferentDayCorrect = registeredAt
-    ? fact.recentResults.some(
-        (result) => result.correct && isDifferentDay(registeredAt, result.answeredAt),
-      )
-    : false
-  const needsDifferentDay = !hasDifferentDayCorrect
+  const needsDifferentDay = !hasLaterCorrect(fact)
 
   if (remainingCorrect > 0 && needsDifferentDay) {
     return {

@@ -6,7 +6,7 @@ import { generateAdditionFactQuestion } from '../game-engine/questions/addition'
 import { generateSubtractionFactQuestion } from '../game-engine/questions/subtraction'
 import { generateDivisionFactQuestion } from '../game-engine/questions/division'
 import { parseFactId } from '../game-engine/questions/factIds'
-import { isMonsterOvercome, getWeakFacts } from '../game-engine/review/weakFacts'
+import { getMonsterOvercomeProgress, isMonsterOvercome, getWeakFacts } from '../game-engine/review/weakFacts'
 import { createPlanetReviewQuestion } from '../game-engine/review/planetReview'
 import {
   selectAdaptiveAdditionFact,
@@ -83,6 +83,57 @@ function progress(question: Question) {
 }
 
 describe('learning integrity', () => {
+  it('keeps an equation in review when all three correct answers predate its first mistake', () => {
+    const question = generateAdditionFactQuestion('add-within-9', 2, 3)
+    let fact = progress(question)
+    for (let n = 0; n < 3; n++) fact = updateFactProgress(fact, answer(question, true, day1))
+    fact = updateFactProgress(fact, answer(question, false, day2))
+    expect(isMonsterOvercome(fact)).toBe(false)
+    expect(getWeakFacts({ [fact.id]: fact })).toEqual([fact])
+    expect(getMonsterOvercomeProgress(fact).needsDifferentDay).toBe(true)
+    const save = makeSave()
+    save.progress.facts[fact.id] = fact
+    const reloaded = parseSaveData(JSON.stringify(save)).progress.facts[fact.id]
+    expect(reloaded.overcomeAt).toBeNull()
+    const today = updateFactProgress(reloaded, answer(question, true, day2))
+    expect(isMonsterOvercome(today)).toBe(false)
+    const tomorrow = new Date(new Date(day2).getTime() + 86400000).toISOString()
+    const resolved = updateFactProgress(today, answer(question, true, tomorrow))
+    expect(resolved.overcomeAt).toBe(tomorrow)
+    expect(getMonsterOvercomeProgress(resolved).message).toBeNull()
+    expect(isMonsterOvercome(updateFactProgress(resolved, answer(question, false, tomorrow)))).toBe(true)
+  })
+
+  it('requires a later local date even when the clock changes or a timestamp is invalid', () => {
+    const q = generateSubtractionFactQuestion('sub-within-9', 5, 2)
+    const before = new Date(2026, 9, 2, 23, 59, 59).toISOString()
+    const after = new Date(2026, 9, 3, 0, 0, 1).toISOString()
+    const fact = { ...progress(q), incorrectCount: 1, correctCount: 2, firstIncorrectAt: before }
+    const earlier = updateFactProgress(fact, answer(q, true, day1))
+    expect(isMonsterOvercome(earlier)).toBe(false)
+    const invalid = { ...earlier, recentResults: [answer(q, true, 'invalid')] }
+    expect(getMonsterOvercomeProgress(invalid).needsDifferentDay).toBe(true)
+    expect(isMonsterOvercome(invalid)).toBe(false)
+    expect(updateFactProgress(fact, answer(q, true, after)).overcomeAt).toBe(after)
+  })
+
+  it('keeps a collected multiplication companion without inferring a new v15 recovery on reload', () => {
+    const save = makeSave()
+    const id = '6x7'
+    const first = { ...createFactProgress(6, 7), correctCount: 5, masteryLevel: 4 as const }
+    const q: Question = { id, category: 'multiplication-basic', prompt: '6 × 7', answer: 42, difficulty: 2 }
+    save.progress.monsterBook = [id]
+    save.progress.facts[id] = updateFactProgress(first, answer(q, false, day2))
+    const reloaded = parseSaveData(JSON.stringify(save)).progress
+    expect(reloaded.monsterBook).toContain(id)
+    expect(reloaded.facts[id].overcomeAt).toBeNull()
+    expect(getWeakFacts(reloaded.facts).map(f => f.id)).toContain(id)
+    save.version = 14
+    const legacy = migrateSaveData(save).progress
+    expect(legacy.monsterBook).toContain(id)
+    expect(legacy.facts[id].overcomeAt).toBe(day2)
+  })
+
   it('keeps overcome progress after mistakes leave the eight-answer window', () => {
     const question = generateAdditionFactQuestion('add-within-9', 2, 3)
     let fact = progress(question)
