@@ -94,6 +94,17 @@ describe('decimal and fraction planets', () => {
     }
   })
 
+  it.each([
+    [40, 79, '4 + 7.9', '11.9'],
+    [79, 40, '7.9 + 4', '11.9'],
+    [37, 75, '3.7 + 7.5', '11.2'],
+  ] as const)('formats tenths with operands %i and %i', (a, b, prompt, expected) => {
+    const question = generateNumericFactQuestion('decimal-add-tenths', [a, 10, b, 10])
+    expect(question.prompt).toBe(prompt)
+    expect(isCorrectAnswer(question, expected)).toBe(true)
+    expect(matchesNumericArea('decimal-add-tenths', [40, 10, 70, 10])).toBe(false)
+  })
+
   it('does not use floating point equality and accepts equivalent reduced fractions', () => {
     const decimal = generateNumericFactQuestion('decimal-add-tenths', [1, 10, 2, 10])
     expect(formatAnswerValue(decimal.answer)).toBe('0.3')

@@ -454,7 +454,9 @@ export function migrateSaveData(raw: unknown): SaveData {
       const wrong = fact.recentResults.filter((result) => !result.correct).at(-1)
       const knownOvercome =
         isMonsterOvercome(fact) ||
-        (fact.incorrectCount > 0 && save.progress.monsterBook.includes(id))
+        // v15 also awards companions for mastery before a first mistake.
+        // Only legacy saves lack a dedicated record of recovery.
+        (oldVersion < 15 && fact.incorrectCount > 0 && save.progress.monsterBook.includes(id))
       return [
         id,
         {

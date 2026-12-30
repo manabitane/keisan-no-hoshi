@@ -192,8 +192,14 @@ describe('app flow', () => {
     await user.click(screen.getByRole('button', { name: 'スタート！' }))
     await waitFor(() => expect(document.querySelectorAll('.choice-grid button')).toHaveLength(4), { timeout: 5000 })
     const heading = document.querySelector('#question-title')!
-    expect(heading).toHaveTextContent(name === '小数' ? /\d+\.\d+.*\+/ : /\+/)
-    if (name === '分数') expect(heading.querySelectorAll('.fraction-value')).toHaveLength(2)
+    if (name === '小数') {
+      // Either operand may be an integer. The first area uses tenths.
+      expect(heading).toHaveTextContent(/^\d+(?:\.\d)?\s*\+\s*\d+(?:\.\d)?$/)
+      expect(heading).toHaveTextContent(/\.\d/)
+    } else {
+      expect(heading).toHaveTextContent(/\+/)
+      expect(heading.querySelectorAll('.fraction-value')).toHaveLength(2)
+    }
   })
 
   it('keeps school time budget behind a teacher code', async () => {

@@ -3,7 +3,7 @@ import type {
   AnswerResult,
   MultiplicationFactProgress,
 } from '../../types/game'
-import { addDays, isDifferentLocalDay } from '../../utils/date'
+import { addDays, isDifferentLocalDay, isLaterLocalDay } from '../../utils/date'
 import { factFromResult, makeMultiplicationFactId } from '../questions/factIds'
 
 export function createFactProgress(
@@ -101,8 +101,7 @@ export function updateFactProgress(
     (result.correct &&
     correctCount >= 3 &&
     firstIncorrectAt &&
-    result.answeredAt > firstIncorrectAt &&
-    isDifferentLocalDay(firstIncorrectAt, result.answeredAt)
+    isLaterLocalDay(firstIncorrectAt, result.answeredAt)
       ? result.answeredAt
       : null)
   const next = {
