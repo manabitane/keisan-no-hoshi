@@ -1,0 +1,514 @@
+{
+  "version": 15,
+  "player": {
+    "nickname": "ほしぞら",
+    "icon": "たまご",
+    "shipName": "くくっち",
+    "characterName": "くくっち",
+    "learningLevel": "first",
+    "level": 1,
+    "exp": 46,
+    "coins": 26,
+    "titles": [
+      "rule:first-step",
+      "rule:speed-beginner",
+      "rule:combo-5"
+    ],
+    "currentTitle": "rule:first-step",
+    "createdAt": "2026-12-30T07:50:50.482Z",
+    "lastPlayedAt": "2026-12-30T07:52:05.482Z"
+  },
+  "settings": {
+    "soundEnabled": false,
+    "speechEnabled": true,
+    "reduceMotion": false,
+    "dailyBudgetMinutes": 10,
+    "schoolMode2Enabled": true,
+    "practiceQuestionCount": 9,
+    "practiceAnswerMode": "choice"
+  },
+  "progress": {
+    "facts": {
+      "2x2": {
+        "id": "2x2",
+        "operation": "multiplication",
+        "left": 2,
+        "right": 2,
+        "correctCount": 1,
+        "incorrectCount": 1,
+        "consecutiveCorrect": 1,
+        "averageResponseTimeMs": 2100,
+        "bestResponseTimeMs": 2100,
+        "lastAnsweredAt": "2026-12-30T07:51:53.482Z",
+        "nextReviewAt": "2026-12-31T07:51:53.482Z",
+        "masteryLevel": 2,
+        "firstIncorrectAt": "2026-12-30T07:50:53.482Z",
+        "overcomeAt": null,
+        "recentResults": [
+          {
+            "questionId": "2x2",
+            "prompt": "2 × 2",
+            "expectedAnswer": 4,
+            "givenAnswer": 4,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:51:53.482Z"
+          },
+          {
+            "questionId": "2x2",
+            "prompt": "2 × 2",
+            "expectedAnswer": 4,
+            "givenAnswer": 5,
+            "correct": false,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:50:53.482Z"
+          }
+        ]
+      },
+      "2x3": {
+        "id": "2x3",
+        "operation": "multiplication",
+        "left": 2,
+        "right": 3,
+        "correctCount": 2,
+        "incorrectCount": 0,
+        "consecutiveCorrect": 2,
+        "averageResponseTimeMs": 2100,
+        "bestResponseTimeMs": 2100,
+        "lastAnsweredAt": "2026-12-30T07:51:56.482Z",
+        "nextReviewAt": "2027-01-02T07:51:56.482Z",
+        "masteryLevel": 2,
+        "firstIncorrectAt": null,
+        "overcomeAt": null,
+        "recentResults": [
+          {
+            "questionId": "2x3",
+            "prompt": "2 × 3",
+            "expectedAnswer": 6,
+            "givenAnswer": 6,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:51:56.482Z"
+          },
+          {
+            "questionId": "2x3",
+            "prompt": "2 × 3",
+            "expectedAnswer": 6,
+            "givenAnswer": 6,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:50:56.482Z"
+          }
+        ]
+      },
+      "2x4": {
+        "id": "2x4",
+        "operation": "multiplication",
+        "left": 2,
+        "right": 4,
+        "correctCount": 2,
+        "incorrectCount": 0,
+        "consecutiveCorrect": 2,
+        "averageResponseTimeMs": 2100,
+        "bestResponseTimeMs": 2100,
+        "lastAnsweredAt": "2026-12-30T07:51:59.482Z",
+        "nextReviewAt": "2027-01-02T07:51:59.482Z",
+        "masteryLevel": 2,
+        "firstIncorrectAt": null,
+        "overcomeAt": null,
+        "recentResults": [
+          {
+            "questionId": "2x4",
+            "prompt": "2 × 4",
+            "expectedAnswer": 8,
+            "givenAnswer": 8,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:51:59.482Z"
+          },
+          {
+            "questionId": "2x4",
+            "prompt": "2 × 4",
+            "expectedAnswer": 8,
+            "givenAnswer": 8,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:50:59.482Z"
+          }
+        ]
+      },
+      "2x5": {
+        "id": "2x5",
+        "operation": "multiplication",
+        "left": 2,
+        "right": 5,
+        "correctCount": 2,
+        "incorrectCount": 0,
+        "consecutiveCorrect": 2,
+        "averageResponseTimeMs": 2100,
+        "bestResponseTimeMs": 2100,
+        "lastAnsweredAt": "2026-12-30T07:52:02.482Z",
+        "nextReviewAt": "2027-01-02T07:52:02.482Z",
+        "masteryLevel": 2,
+        "firstIncorrectAt": null,
+        "overcomeAt": null,
+        "recentResults": [
+          {
+            "questionId": "2x5",
+            "prompt": "2 × 5",
+            "expectedAnswer": 10,
+            "givenAnswer": 10,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:52:02.482Z"
+          },
+          {
+            "questionId": "2x5",
+            "prompt": "2 × 5",
+            "expectedAnswer": 10,
+            "givenAnswer": 10,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:51:02.482Z"
+          }
+        ]
+      },
+      "2x6": {
+        "id": "2x6",
+        "operation": "multiplication",
+        "left": 2,
+        "right": 6,
+        "correctCount": 2,
+        "incorrectCount": 0,
+        "consecutiveCorrect": 2,
+        "averageResponseTimeMs": 2100,
+        "bestResponseTimeMs": 2100,
+        "lastAnsweredAt": "2026-12-30T07:52:05.482Z",
+        "nextReviewAt": "2027-01-02T07:52:05.482Z",
+        "masteryLevel": 2,
+        "firstIncorrectAt": null,
+        "overcomeAt": null,
+        "recentResults": [
+          {
+            "questionId": "2x6",
+            "prompt": "2 × 6",
+            "expectedAnswer": 12,
+            "givenAnswer": 12,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:52:05.482Z"
+          },
+          {
+            "questionId": "2x6",
+            "prompt": "2 × 6",
+            "expectedAnswer": 12,
+            "givenAnswer": 12,
+            "correct": true,
+            "responseTimeMs": 2100,
+            "difficulty": 1,
+            "answeredAt": "2026-12-30T07:51:05.482Z"
+          }
+        ]
+      }
+    },
+    "history": [
+      {
+        "id": "phase17-1",
+        "planet": "multiply",
+        "recordKey": "[\"multiply\",\"learn\",\"basic\",null,[\"2\"],null,\"choice\",5]",
+        "areaIds": [
+          "2"
+        ],
+        "difficultyId": null,
+        "answerMode": "choice",
+        "durationSeconds": null,
+        "hintCount": 0,
+        "mode": "learn",
+        "correctCount": 5,
+        "totalQuestions": 5,
+        "averageResponseTimeMs": 2100,
+        "score": 500,
+        "playedAt": "2026-12-30T07:52:05.482Z"
+      },
+      {
+        "id": "phase17-0",
+        "planet": "multiply",
+        "recordKey": "[\"multiply\",\"learn\",\"basic\",null,[\"2\"],null,\"choice\",5]",
+        "areaIds": [
+          "2"
+        ],
+        "difficultyId": null,
+        "answerMode": "choice",
+        "durationSeconds": null,
+        "hintCount": 0,
+        "mode": "learn",
+        "correctCount": 4,
+        "totalQuestions": 5,
+        "averageResponseTimeMs": 2100,
+        "score": 400,
+        "playedAt": "2026-12-30T07:51:05.482Z"
+      }
+    ],
+    "bests": {
+      "[\"multiply\",\"learn\",\"basic\",null,[\"2\"],null,\"choice\",5]": {
+        "score": 500,
+        "averageResponseTimeMs": 2100,
+        "accuracy": 100,
+        "achievedAt": "2026-12-30T07:52:05.482Z"
+      }
+    },
+    "missions": [
+      {
+        "id": "2026-12-30-add-correct-10",
+        "operation": "addition",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-add-practice-add-within-9",
+        "label": "1〜9のたしざんを 5もん とこう",
+        "kind": "area-practice",
+        "operation": "addition",
+        "areaId": "add-within-9",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-add-combo-5",
+        "operation": "addition",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-subtract-correct-10",
+        "operation": "subtraction",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-subtract-practice-sub-within-9",
+        "label": "1〜9のひきざんを 5もん とこう",
+        "kind": "area-practice",
+        "operation": "subtraction",
+        "areaId": "sub-within-9",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-subtract-combo-5",
+        "operation": "subtraction",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-multiply-correct-10",
+        "operation": "multiplication",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 9,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-multiply-practice-1",
+        "label": "1のだんを 5もん とこう",
+        "kind": "stage-practice",
+        "operation": "multiplication",
+        "stage": 1,
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-multiply-combo-5",
+        "operation": "multiplication",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 5,
+        "completed": true
+      },
+      {
+        "id": "2026-12-30-divide-correct-10",
+        "operation": "division",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-divide-practice-divide-no-remainder",
+        "label": "あまりなしのわりざんを 5もん とこう",
+        "kind": "area-practice",
+        "operation": "division",
+        "areaId": "divide-no-remainder",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-divide-combo-5",
+        "operation": "division",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-decimal-correct-10",
+        "operation": "decimal",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-decimal-practice-decimal-add-tenths",
+        "label": "0.1のたし算を 5もん とこう",
+        "kind": "area-practice",
+        "operation": "decimal",
+        "areaId": "decimal-add-tenths",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-decimal-combo-5",
+        "operation": "decimal",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-fraction-correct-10",
+        "operation": "fraction",
+        "label": "10もん せいかいしよう",
+        "kind": "correct-count",
+        "target": 10,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-fraction-practice-fraction-add-same",
+        "label": "同分母のたし算を 5もん とこう",
+        "kind": "area-practice",
+        "operation": "fraction",
+        "areaId": "fraction-add-same",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      },
+      {
+        "id": "2026-12-30-fraction-combo-5",
+        "operation": "fraction",
+        "label": "5れんぞくを めざそう",
+        "kind": "combo",
+        "target": 5,
+        "progress": 0,
+        "completed": false
+      }
+    ],
+    "missionDate": "2026-12-30",
+    "monsterBook": [],
+    "categoryCorrect": {},
+    "bossProgress": {},
+    "bossItems": [],
+    "ownedUfos": [],
+    "equippedUfoId": null,
+    "ownedItems": [
+      "basic-room"
+    ],
+    "equippedItems": [
+      "basic-room"
+    ],
+    "equippedBuddyId": null,
+    "speedSettings": {
+      "selectedStages": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "durationSeconds": 30
+    },
+    "rocketBestDistance": 0,
+    "rocketBadges": [],
+    "collectionRecords": [
+      {
+        "id": "title:rule:first-step",
+        "acquiredAt": "2026-12-30T07:50:50.482Z",
+        "method": "初回設定"
+      },
+      {
+        "id": "title:rule:speed-beginner",
+        "acquiredAt": "2026-12-30T07:51:05.482Z",
+        "method": "がくしゅうリザルト"
+      },
+      {
+        "id": "title:rule:combo-5",
+        "acquiredAt": "2026-12-30T07:52:05.482Z",
+        "method": "がくしゅうリザルト"
+      }
+    ],
+    "ownedTreasureItems": [],
+    "treasureKeys": {
+      "bronze": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "gold": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "diamond": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "rainbow": {
+        "count": 0,
+        "firstAcquiredAt": null
+      },
+      "star": {
+        "count": 0,
+        "firstAcquiredAt": null
+      }
+    }
+  },
+  "tutorial": {
+    "homeSeen": false,
+    "modeTipsSeen": []
+  }
+}

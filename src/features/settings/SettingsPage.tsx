@@ -31,6 +31,7 @@ import {
 } from '../../game-engine/settings/nameCooldown'
 import { useSaveData } from '../../hooks/useSaveData'
 import { useArtStyle } from '../../hooks/useArtStyle'
+import { PWA_BUILD_ID } from '../../pwa/client'
 import { SAVE_DATA_VERSION } from '../../storage/saveData'
 import { validateShipName } from '../../utils/bannedWords'
 import { titleLabel } from '../../game-engine/rewards/titles'
@@ -526,7 +527,7 @@ export function SettingsPage() {
 
       <section className="settings-section version-section" aria-label="バージョン">
         <button className="version-tap-target" type="button" onClick={handleVersionTap}>
-          バージョン 18 / SaveData v{SAVE_DATA_VERSION}
+          バージョン {PWA_BUILD_ID.slice(0, 7)} / SaveData v{SAVE_DATA_VERSION}
         </button>
         {debugPasswordOpen && !debugOpen ? (
           <form

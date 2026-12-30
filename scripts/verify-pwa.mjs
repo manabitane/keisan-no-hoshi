@@ -72,7 +72,7 @@ await new Promise((done) => server.listen(0, '127.0.0.1', done))
 const origin = `http://127.0.0.1:${server.address().port}`
 const base = `${origin}/math-planet/`
 const browser = await chromium.launch({
-  channel: 'msedge',
+  channel: process.env.QA_BROWSER_CHANNEL ?? 'msedge',
   headless: true,
   args: ['--mute-audio'],
 })

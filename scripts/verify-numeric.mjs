@@ -10,7 +10,7 @@ const baseUrl = process.env.QA_BASE_URL ?? 'http://127.0.0.1:5176/math-planet/'
 const output = process.env.QA_OUTPUT_DIR ?? join(tmpdir(), 'kukucchi-phase17')
 await mkdir(output, { recursive: true })
 const browser = await chromium.launch({
-  channel: 'msedge',
+  channel: process.env.QA_BROWSER_CHANNEL ?? 'msedge',
   headless: true,
   args: ['--mute-audio'],
 })
