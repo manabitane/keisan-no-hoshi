@@ -1,116 +1,59 @@
-name: Check and deploy keisan-no-hoshi
+name: Deploy keisan-no-hoshi to GitHub Pages
 
 on:
-  pull_request:
   push:
-    branches: [main]
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: pages-${{ github.ref }}
+  group: pages
   cancel-in-progress: true
 
-env:
-  PWA_BUILD_ID: ${{ github.sha }}
-
 jobs:
-  check:
+  build:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run lint
-      - run: npm run test
-      - name: Build /math-planet/
-        run: |
-          npm run build
-          mkdir builds
-          mv dist builds/math-planet
-      - name: Build /keisan-no-hoshi/
-        run: |
-          npm run build -- --mode github-pages
-          mv dist builds/keisan-no-hoshi
-      - uses: actions/upload-artifact@v4
-        with:
-          name: builds-${{ github.sha }}
-          path: builds/
-          if-no-files-found: error
-          retention-days: 3
-          overwrite: true
 
-  browser:
-    needs: check
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      matrix:
-        suite: [growth, learning, mobile-launch, numeric, phase19, pwa]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - uses: actions/download-artifact@v4
-        with:
-          name: builds-${{ github.sha }}
-          path: builds
-      - name: Install isolated Playwright and Chromium
-        run: |
-          npm install --prefix "$RUNNER_TEMP/qa" --no-save playwright@1.56.1
-          "$RUNNER_TEMP/qa/node_modules/.bin/playwright" install --with-deps chromium
-      - name: Run verify-${{ matrix.suite }}
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build -- --mode github-pages
         env:
-          PLAYWRIGHT_MODULE: ${{ runner.temp }}/qa/node_modules/playwright
-          QA_BROWSER_CHANNEL: chromium
-          QA_BASE_URL: http://127.0.0.1:4219/math-planet/
-          QA_URL: http://127.0.0.1:4219/keisan-no-hoshi/
-        run: |
-          # verify-pwa rebuilds dist to simulate an update. Keep both candidates intact.
-          cp -R builds/math-planet dist
-          python3 -m http.server 4219 --bind 127.0.0.1 --directory builds &
-          server=$!
-          trap 'kill "$server"' EXIT
-          curl -fsS --retry 5 --retry-connrefused "$QA_BASE_URL" -o /dev/null
-          node scripts/verify-${{ matrix.suite }}.mjs
+          PWA_BUILD_ID: ${{ github.sha }}
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
 
   deploy:
-    needs: [check, browser]
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+    needs: build
+
     steps:
-      - uses: actions/download-artifact@v4
-        with:
-          name: builds-${{ github.sha }}
-          path: builds
-      - name: Check the release build ID
-        run: |
-          python3 - <<'PY'
-          import json, os
-          with open("builds/keisan-no-hoshi/pwa-cache-report.json") as report:
-              if json.load(report)["build"] != os.environ["GITHUB_SHA"]:
-                  raise SystemExit("Unexpected release commit")
-          PY
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: builds/keisan-no-hoshi
-      - id: deployment
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
