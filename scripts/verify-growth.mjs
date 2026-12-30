@@ -9,7 +9,7 @@ assert.equal(base.hostname, '127.0.0.1')
 const out = process.env.QA_OUTPUT_DIR ?? join(tmpdir(), 'keisan-growth')
 await mkdir(out, { recursive: true })
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright')
-const browser = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] })
+const browser = await chromium.launch({ channel: process.env.QA_BROWSER_CHANNEL ?? 'msedge', args: ['--mute-audio'] })
 
 try {
   const page = await browser.newPage({

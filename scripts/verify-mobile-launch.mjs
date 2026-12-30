@@ -10,7 +10,7 @@ assert.ok(base.hostname === '127.0.0.1' || base.origin === 'https://manabitane.g
 const out = process.env.QA_OUTPUT_DIR ?? join(tmpdir(), 'keisan-mobile-launch')
 await mkdir(out, { recursive: true })
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE ?? 'playwright')
-const browser = await chromium.launch({ channel: 'msedge', args: ['--mute-audio'] })
+const browser = await chromium.launch({ channel: process.env.QA_BROWSER_CHANNEL ?? 'msedge', args: ['--mute-audio'] })
 const fixture = process.env.QA_EXISTING_SAVE
 const key = 'kukucchi-save-v1'
 
